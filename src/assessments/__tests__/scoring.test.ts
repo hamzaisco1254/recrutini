@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { makeCode, normalizeCode } from "../code";
+import { PACK_LIST, PACKS, PREP_PACKS } from "@/lib/brand";
 import { cleanAnswers, isValidAnswer, itemIds, publicForm, score } from "../engine";
 import { INSTRUMENTS, adminLocale, statusOf } from "../registry";
 import type { Answers, BigFiveResult, ReasoningResult, RiasecResult } from "../types";
@@ -366,5 +367,21 @@ describe("Access codes", () => {
     expect(normalizeCode("AS-7KQ2-M9X")).toBeNull();
     expect(normalizeCode("AS-7KQ2-M9X0")).toBeNull(); // 0 is not in the alphabet
     expect(normalizeCode("")).toBeNull();
+  });
+});
+
+describe("Packs", () => {
+  it("offers three preparation packs and one orientation service", () => {
+    expect(PREP_PACKS.map((p) => p.key)).toEqual(["CV_LINKEDIN", "INTERVIEW", "FULL"]);
+    expect(PACK_LIST.map((p) => p.key)).toEqual(["CV_LINKEDIN", "INTERVIEW", "FULL", "ORIENTATION"]);
+    expect(PACKS.ORIENTATION.price).toBe(100);
+    expect(PACKS.ORIENTATION.track).toBe("orient");
+    // A session is booked with it, so it needs a slot like the interview packs.
+    expect(PACKS.ORIENTATION.includesInterview).toBe(true);
+  });
+
+  it("keeps the free student offer to the preparation packs", () => {
+    for (const p of PREP_PACKS) expect(p.studentFree).toBe(true);
+    expect(PACKS.ORIENTATION.studentFree).toBe(false);
   });
 });

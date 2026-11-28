@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins } from "next/font/google";
+import { JetBrains_Mono, Poppins } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "@/app/globals.css";
+import "@/app/v2.css";
 import { BRAND, SITE_URL } from "@/lib/brand";
 import { t, type Locale } from "@/lib/i18n";
 import { organizationJsonLd, serviceJsonLd } from "@/lib/seo";
@@ -10,6 +11,9 @@ import { organizationJsonLd, serviceJsonLd } from "@/lib/seo";
 // One typeface, four weights. Headlines are the same face set bold, the way
 // a consultancy site reads: quiet, geometric, confident.
 const sans = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans", display: "swap" });
+// A mono face for labels and for every figure: prices, counters, codes.
+// It is a variable font, so no weight list: one file covers every weight.
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 /**
  * Site-wide metadata in the language of the tree it sits on. Each language has
@@ -74,8 +78,11 @@ export const rootViewport: Viewport = {
 
 export default function RootShell({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   return (
-    <html lang={locale} className={sans.variable} data-scroll-behavior="smooth">
+    <html lang={locale} className={`${sans.variable} ${mono.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        {/* Marks that scripts run, before anything paints: the stylesheet only
+            hides blocks that are about to be revealed when this flag is set. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.setAttribute('data-js','')" }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}

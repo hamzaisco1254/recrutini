@@ -58,7 +58,7 @@ export const COLORS = {
   darkLine: "#2E2E2E",
 };
 
-export type PackKey = "CV_LINKEDIN" | "INTERVIEW" | "FULL";
+export type PackKey = "CV_LINKEDIN" | "INTERVIEW" | "FULL" | "ORIENTATION";
 
 export const PACKS: Record<
   PackKey,
@@ -73,12 +73,19 @@ export const PACKS: Record<
     /** One line under the price, when the pack has an argument to make. */
     note?: string;
     featured?: boolean;
+    /** True when the pack comes with a booked session, whatever its kind. */
     includesInterview: boolean;
+    /** Which of the two services the pack belongs to. */
+    track: "prepare" | "orient";
+    /** Whether the free offer for PFE students covers it. */
+    studentFree: boolean;
     bullets: string[];
   }
 > = {
   CV_LINKEDIN: {
     key: "CV_LINKEDIN",
+    track: "prepare",
+    studentFree: true,
     number: "Pack 01",
     title: "CV & LinkedIn rewrite",
     price: 20,
@@ -92,6 +99,8 @@ export const PACKS: Record<
   },
   INTERVIEW: {
     key: "INTERVIEW",
+    track: "prepare",
+    studentFree: true,
     number: "Pack 02",
     title: "Mock interview",
     price: 40,
@@ -106,6 +115,8 @@ export const PACKS: Record<
   },
   FULL: {
     key: "FULL",
+    track: "prepare",
+    studentFree: true,
     number: "Pack 03",
     title: "Full Pack",
     price: 50,
@@ -120,15 +131,38 @@ export const PACKS: Record<
       "60 days of follow-up, by email or WhatsApp",
     ],
   },
+  /**
+   * The second service: orientation, with a work psychologist. Its own track,
+   * its own price, and not part of the free student offer, which was written
+   * for the preparation packs.
+   */
+  ORIENTATION: {
+    key: "ORIENTATION",
+    track: "orient",
+    studentFree: false,
+    number: "Orientation",
+    title: "Professional orientation",
+    price: 100,
+    forWho: "For when you don't know which direction to take.",
+    includesInterview: true,
+    bullets: [
+      "A one-to-one session with a work psychologist",
+      "The Assessment Center, with your results read together",
+      "Complete follow-up after the session",
+    ],
+  },
 };
 
-export const PACK_LIST = [PACKS.CV_LINKEDIN, PACKS.INTERVIEW, PACKS.FULL];
+/** The three preparation packs, as the landing page lists them. */
+export const PREP_PACKS = [PACKS.CV_LINKEDIN, PACKS.INTERVIEW, PACKS.FULL];
+
+export const PACK_LIST = [...PREP_PACKS, PACKS.ORIENTATION];
 
 /** Students looking for a PFE pay nothing while the offer runs. */
 export const STUDENT_OFFER = {
   on: true,
-  title: "Hunting a PFE? All of it is free.",
-  body: "Every pack, at no cost, while we build our track record in Tunisia. Pick the one you want, upload a photo of your student card when you book, and we confirm the same day. No payment, no card details.",
+  title: "Hunting a PFE? Preparation is free.",
+  body: "The three CV and interview packs, at no cost, while we build our track record in Tunisia. Pick the one you want, upload a photo of your student card when you book, and we confirm the same day. No payment, no card details.",
   short: "Students looking for a PFE: free, just upload your student card.",
 };
 

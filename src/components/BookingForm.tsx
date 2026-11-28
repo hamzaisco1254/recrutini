@@ -24,7 +24,7 @@ export default function BookingForm({
   const c = t(locale);
   const b = c.book;
   // Pack copy in the page's language; keys and prices are shared.
-  const PACK_LIST = c.packs.list;
+  const PACK_LIST = [...c.packs.list, c.packs.orientation];
   const PACKS = Object.fromEntries(PACK_LIST.map((p) => [p.key, p])) as Record<PackKey, (typeof PACK_LIST)[number]>;
   const [pack, setPack] = useState<PackKey>(initialPack);
   const [dateIdx, setDateIdx] = useState(0);
@@ -50,8 +50,11 @@ export default function BookingForm({
 
   const needsSlot = PACKS[pack].includesInterview;
   const day = days[dateIdx];
-  const price = isStudent ? 0 : PACKS[pack].price;
-  const priceLabel = isStudent ? b.freeStudent : `${price} dt`;
+  // The free student offer covers the preparation packs, not orientation.
+  const studentOk = STUDENT_OFFER.on && pack !== "ORIENTATION";
+  const student = isStudent && studentOk;
+  const price = student ? 0 : PACKS[pack].price;
+  const priceLabel = student ? b.freeStudent : `${price} dt`;
 
   async function onCardChosen(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -80,9 +83,8 @@ export default function BookingForm({
   const summary = useMemo(() => {
     if (!needsSlot) return `${PACKS[pack].title} · ${priceLabel}`;
     if (!day || !time) return b.pickDateTime;
-    return `${day.dow} ${day.num} ${day.month}, ${time} · 50 min · ${languageLabel(
-      language,
-    )} · ${priceLabel}`;
+    const length = PACKS[pack].duration ? ` · ${PACKS[pack].duration}` : "";
+    return `${day.dow} ${day.num} ${day.month}, ${time}${length} · ${languageLabel(language)} · ${priceLabel}`;
   }, [needsSlot, pack, day, time, language, priceLabel]);
 
   function set<K extends keyof typeof form>(key: K, value: string) {
@@ -97,8 +99,8 @@ export default function BookingForm({
         pack,
         ...form,
         locale,
-        isStudent,
-        studentCardUrl: cardUrl,
+        isStudent: student,
+        studentCardUrl: student ? cardUrl : "",
         language,
         date: needsSlot ? day?.date ?? "" : "",
         time: needsSlot ? time : "",
@@ -151,7 +153,7 @@ export default function BookingForm({
                   {p.title}
                 </div>
                 <div style={{ fontSize: 14, marginTop: 6, opacity: 0.85 }}>
-                  {isStudent ? (
+                  {isStudent && p.key !== "ORIENTATION" ? (
                     <>
                       <span style={{ textDecoration: "line-through", opacity: 0.6 }}>
                         {p.price} dt
@@ -187,7 +189,7 @@ export default function BookingForm({
           ))}
         </ul>
 
-        {STUDENT_OFFER.on && (
+        {studentOk && (
           <div className="student-box">
             <label className="student-check">
               <input
@@ -491,14 +493,14 @@ export default function BookingForm({
             type="submit"
             className="btn btn-primary btn-block-sm submit-btn"
             disabled={
-              pending || uploading || (needsSlot && (!day || !time)) || (isStudent && !cardUrl)
+              pending || uploading || (needsSlot && (!day || !time)) || (student && !cardUrl)
             }
           >
             {pending ? c.common.sending : needsSlot ? b.requestSession : b.sendRequest}
           </button>
         </div>
         <p style={{ fontSize: 13, color: "#86837A", marginTop: 12 }}>
-          {isStudent ? b.noteStudent : b.noteNormal}
+          {student ? b.noteStudent : b.noteNormal}
         </p>
       </section>
     </form>

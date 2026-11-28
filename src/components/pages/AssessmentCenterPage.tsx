@@ -224,13 +224,17 @@ export default async function AssessmentCenterPage({
         </form>
       </section>
 
-      <section className="ac-cat">
-        <h2 className="serif ac-h2">{c.center.methodH}</h2>
-        <ul className="ac-list" style={{ maxWidth: "72ch" }}>
-          {c.center.method.map((m) => (
-            <li key={m}>{m}</li>
-          ))}
-        </ul>
+      <section className="ac-cat ac-more">
+        <details className="faq-item ac-fold">
+          <summary>{c.center.methodH}</summary>
+          <div className="ac-fold-body">
+            <ul className="ac-list" style={{ maxWidth: "72ch" }}>
+              {c.center.method.map((m) => (
+                <li key={m}>{m}</li>
+              ))}
+            </ul>
+          </div>
+        </details>
       </section>
     </AssessShell>
   );

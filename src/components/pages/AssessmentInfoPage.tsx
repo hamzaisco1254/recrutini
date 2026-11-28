@@ -104,24 +104,26 @@ export default async function AssessmentInfoPage({
       <Block title={c.info.measuresH} items={meta.measures[locale]} />
       <Block title={c.info.usefulH} items={meta.useful[locale]} />
 
-      <section className="ac-section">
-        <h2 className="serif ac-h2">{c.info.populationH}</h2>
-        <p className="ac-p">{meta.population[locale]}</p>
-      </section>
-
-      <Block title={c.info.limitsH} items={meta.limitations[locale]} />
-      <Block title={c.info.privacyH} items={c.info.privacy} />
-
-      {meta.references.length > 0 && (
-        <section className="ac-section">
-          <h2 className="serif ac-h2">{c.info.refsH}</h2>
-          <References meta={meta} />
-        </section>
-      )}
-
-      <section className="ac-section">
-        <h2 className="serif ac-h2">{c.info.licenceH}</h2>
-        <p className="ac-p">{meta.licence[locale]}</p>
+      {/* The rest is one tap away. The limits stay open: they are what the
+          consent box below refers to. */}
+      <section className="ac-section ac-more">
+        <Fold title={c.info.limitsH} open>
+          <List items={meta.limitations[locale]} />
+        </Fold>
+        <Fold title={c.info.populationH}>
+          <p className="ac-p">{meta.population[locale]}</p>
+        </Fold>
+        <Fold title={c.info.privacyH}>
+          <List items={c.info.privacy} />
+        </Fold>
+        {meta.references.length > 0 && (
+          <Fold title={c.info.refsH}>
+            <References meta={meta} />
+          </Fold>
+        )}
+        <Fold title={c.info.licenceH}>
+          <p className="ac-p">{meta.licence[locale]}</p>
+        </Fold>
       </section>
 
       {meta.modifications && (
@@ -169,6 +171,25 @@ export default async function AssessmentInfoPage({
 
       {meta.attribution && <p className="ac-attrib">{meta.attribution[locale]}</p>}
     </AssessShell>
+  );
+}
+
+function Fold({ title, open = false, children }: { title: string; open?: boolean; children: React.ReactNode }) {
+  return (
+    <details className="faq-item ac-fold" open={open}>
+      <summary>{title}</summary>
+      <div className="ac-fold-body">{children}</div>
+    </details>
+  );
+}
+
+function List({ items }: { items: string[] }) {
+  return (
+    <ul className="ac-list">
+      {items.map((x) => (
+        <li key={x}>{x}</li>
+      ))}
+    </ul>
   );
 }
 

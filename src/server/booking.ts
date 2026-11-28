@@ -16,7 +16,7 @@ import { isLocale, t, type Locale } from "@/lib/i18n";
  * form always gets French answers even behind a proxy that strips headers.
  */
 const schemaFor = (locale: Locale) => z.object({
-  pack: z.enum(["CV_LINKEDIN", "INTERVIEW", "FULL"]),
+  pack: z.enum(["CV_LINKEDIN", "INTERVIEW", "FULL", "ORIENTATION"]),
   name: z.string().trim().min(2, t(locale).book.errors.name).max(120),
   email: z.string().trim().email(t(locale).book.errors.email),
   phone: z.string().trim().max(40).optional().or(z.literal("")),
@@ -57,7 +57,8 @@ export async function submitBooking(raw: unknown): Promise<BookingResult> {
   }
   const data = parsed.data;
   const pack = PACKS[data.pack];
-  const isStudent = STUDENT_OFFER.on && data.isStudent === true;
+  // The free student offer covers the preparation packs only.
+  const isStudent = STUDENT_OFFER.on && pack.studentFree && data.isStudent === true;
 
   if (isStudent && !(data.studentCardUrl && isOwnUpload(data.studentCardUrl))) {
     return { ok: false, error: err.card };

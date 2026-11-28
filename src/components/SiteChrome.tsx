@@ -64,24 +64,21 @@ export function SiteHeader({
 }) {
   const c = t(locale);
   const base = localePath(locale, "/");
-  // Listed in the order the sections appear on the page, so the bar reads as a
-  // map of the scroll rather than a menu with its own opinion. Reviews is the
-  // one conditional entry: it becomes an anchor only once there are reviews on
-  // the page to anchor to.
+  // The two services first, then the rest in the order the page shows it.
+  // Reviews is the one conditional entry: it becomes an anchor only once
+  // there are reviews on the page to anchor to.
   const items: NavItem[] = [
-    { id: "process", href: `${base}#process`, label: c.nav.process },
-    { id: "packs", href: `${base}#packs`, label: c.nav.packs },
+    { id: "prepare", href: `${base}#prepare`, label: c.nav.prepare },
+    { id: "orientation", href: `${base}#orientation`, label: c.nav.orientation },
+    // The one entry that is a page of its own, not a section of the landing.
+    { id: "assessments", href: localePath(locale, "/assessments"), label: c.nav.assessments },
     {
       id: "reviews",
       href: reviewsOnPage ? `${base}#reviews` : localePath(locale, "/reviews"),
       label: c.nav.reviews,
     },
-    // The one entry that is a page of its own, not a section of the landing.
-    { id: "assessments", href: localePath(locale, "/assessments"), label: c.nav.assessments },
-    { id: "why", href: `${base}#why`, label: c.nav.why },
     { id: "founder", href: `${base}#founder`, label: c.nav.founder },
     { id: "faq", href: `${base}#faq`, label: c.nav.faq },
-    { id: "contact", href: `${base}#contact`, label: c.nav.contact },
   ];
   return (
     <StickyHeader dark={dark}>
@@ -138,7 +135,7 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
             <p className="cta-panel-p">{c.footer.sub}</p>
           </div>
           <div className="cta-panel-actions">
-            <Link href={`${base}#packs`} className="btn btn-yellow btn-block-sm">
+            <Link href={`${base}#services`} className="btn btn-yellow btn-block-sm">
               {c.footer.cta1}
             </Link>
             <Link href={`${localePath(locale, "/book")}?pack=INTERVIEW`} className="btn btn-on-ink btn-block-sm">

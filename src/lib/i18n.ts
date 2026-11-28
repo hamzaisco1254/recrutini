@@ -21,7 +21,7 @@ export function localePath(locale: Locale, path = "/") {
 }
 
 export type Pack = {
-  key: "CV_LINKEDIN" | "INTERVIEW" | "FULL";
+  key: "CV_LINKEDIN" | "INTERVIEW" | "FULL" | "ORIENTATION";
   number: string;
   title: string;
   price: number;
@@ -39,7 +39,7 @@ export type Copy = {
   nav: {
     packs: string; process: string; interview: string; why: string;
     founder: string; reviews: string; faq: string; contact: string; track: string; book: string;
-    assessments: string;
+    assessments: string; prepare: string; orientation: string;
     switchTo: string; switchLabel: string; sectionsLabel: string;
     menu: string; closeMenu: string; menuLabel: string;
   };
@@ -64,7 +64,10 @@ export type Copy = {
     label: string; h2: string; h2em: string; sub: string; footnote: string;
     choose: string; chooseFeatured: string; bestValue: string;
     assure: [string, string, string][];
+    /** The three preparation packs. */
     list: Pack[];
+    /** The orientation service, booked through the same form. */
+    orientation: Pack;
   };
   student: { title: string; body: string; cta: string; meta: string; short: string; tag: string; line: string; band: string };
   process: { label: string; h2: string; h2em: string; steps: { n: string; title: string; body: string }[] };
@@ -145,14 +148,14 @@ export type Copy = {
 const en: Copy = {
   htmlLang: "en",
   meta: {
-    title: "Mock interviews and CV review, by a real recruiter | Recrutini",
+    title: "Career orientation, CV and interview preparation | Recrutini",
     description:
-      "Mock interviews, CV and LinkedIn rewrites with a recruiter who has run 800+ interviews across the MENA region, Germany, Spain and France. Written feedback in 48h. From 20 dt.",
+      "Career orientation with a work psychologist. CV, LinkedIn and mock interview preparation with a recruiter who has run 800+ interviews across the MENA region, Germany, Spain and France. From 20 dt.",
   },
   nav: {
     packs: "Packs", process: "How it works", interview: "Mock interview", why: "Why a human",
     founder: "Founder", reviews: "Reviews", faq: "FAQ", contact: "Contact", track: "Track my order", book: "Book",
-    assessments: "Assessments",
+    assessments: "Assessments", prepare: "CV & interview", orientation: "Orientation",
     switchTo: "Français", switchLabel: "Language", sectionsLabel: "Sections",
     menu: "Menu", closeMenu: "Close menu", menuLabel: "Site menu",
   },
@@ -254,16 +257,25 @@ const en: Copy = {
         ],
       },
     ],
+    orientation: {
+      key: "ORIENTATION", number: "Orientation", title: "Professional orientation", price: 100,
+      forWho: "For when you don't know which direction to take.", includesInterview: true,
+      bullets: [
+        "A one-to-one session with a work psychologist",
+        "The Assessment Center, with your results read together",
+        "Complete follow-up after the session",
+      ],
+    },
   },
   student: {
     title: "Hunting a PFE? It's free.",
-    body: "Every pack, at no cost, while we build our track record in Tunisia. Upload a photo of your student card when you book; we confirm the same day.",
+    body: "The three CV and interview packs, at no cost, while we build our track record in Tunisia. Upload a photo of your student card when you book; we confirm the same day.",
     cta: "Book as a student",
     meta: "Card checked by hand · Deleted on request",
-    short: "Looking for a PFE? It's free for students.",
+    short: "The three CV and interview packs, at no cost. Upload your student card when you book.",
     tag: "Free",
-    line: "Every pack, at no cost, while we build our track record in Tunisia. Upload a photo of your student card when you book and we confirm the same day.",
-    band: "Hunting a PFE? Every pack is free.",
+    line: "The three CV and interview packs, at no cost, while we build our track record in Tunisia. Upload a photo of your student card when you book and we confirm the same day.",
+    band: "Hunting a PFE? Preparation is free.",
   },
   process: {
     label: "How it works", h2: "Five minutes to book.", h2em: "The rest is on us.",
@@ -464,14 +476,14 @@ const en: Copy = {
 const fr: Copy = {
   htmlLang: "fr",
   meta: {
-    title: "Entretien blanc et CV en Tunisie, avec un vrai recruteur | Recrutini",
+    title: "Orientation professionnelle, préparation CV et entretien | Recrutini",
     description:
-      "Entretiens blancs, CV et LinkedIn réécrits avec un recruteur qui a mené 800+ entretiens dans la région MENA, en Allemagne, en Espagne et en France. Retour écrit sous 48 h. Dès 20 dt.",
+      "L'orientation professionnelle avec un psychologue du travail. La préparation du CV, de LinkedIn et de l'entretien avec un recruteur qui a mené plus de 800 entretiens au Maghreb, en Allemagne, en Espagne et en France. À partir de 20 dt.",
   },
   nav: {
     packs: "Formules", process: "Comment ça marche", interview: "Entretien blanc", why: "Pourquoi un humain",
     founder: "Fondateur", reviews: "Avis", faq: "FAQ", contact: "Contact", track: "Suivre ma commande", book: "Réserver",
-    assessments: "Tests",
+    assessments: "Évaluations", prepare: "CV & entretien", orientation: "Orientation",
     switchTo: "English", switchLabel: "Langue", sectionsLabel: "Sections",
     menu: "Menu", closeMenu: "Fermer le menu", menuLabel: "Menu du site",
   },
@@ -573,16 +585,25 @@ const fr: Copy = {
         ],
       },
     ],
+    orientation: {
+      key: "ORIENTATION", number: "Orientation", title: "Orientation professionnelle", price: 100,
+      forWho: "Quand vous ne savez pas quelle direction prendre.", includesInterview: true,
+      bullets: [
+        "Une séance individuelle avec un psychologue du travail",
+        "Le centre d'évaluation, avec une lecture commune de vos résultats",
+        "Un suivi complet après la séance",
+      ],
+    },
   },
   student: {
     title: "En recherche de PFE ? C'est gratuit.",
-    body: "Toutes les formules, sans rien payer, le temps de construire nos références en Tunisie. Téléversez une photo de votre carte d'étudiant à la réservation ; nous confirmons le jour même.",
+    body: "Les trois formules CV et entretien, sans rien payer, le temps de construire nos références en Tunisie. Téléversez une photo de votre carte d'étudiant à la réservation ; nous confirmons le jour même.",
     cta: "Réserver en tant qu'étudiant",
     meta: "Carte vérifiée à la main · Supprimée sur demande",
-    short: "Vous cherchez un PFE ? C'est gratuit pour les étudiants.",
+    short: "Les trois formules CV et entretien, sans rien payer. Téléversez votre carte d'étudiant à la réservation.",
     tag: "Gratuit",
-    line: "Toutes les formules, sans rien payer, le temps de construire nos références en Tunisie. Téléversez une photo de votre carte d'étudiant à la réservation et nous confirmons le jour même.",
-    band: "En recherche de PFE ? Toutes les formules sont gratuites.",
+    line: "Les trois formules CV et entretien, sans rien payer, le temps de construire nos références en Tunisie. Téléversez une photo de votre carte d'étudiant à la réservation et nous confirmons le jour même.",
+    band: "En recherche de PFE ? La préparation est gratuite.",
   },
   process: {
     label: "Comment ça marche", h2: "Cinq minutes pour réserver.", h2em: "Le reste, c'est pour nous.",

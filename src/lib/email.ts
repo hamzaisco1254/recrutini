@@ -267,6 +267,7 @@ export function sendPaymentReceived(order: OrderLike) {
   const first = firstName(order, locale);
   const pack = packTitle(order.pack, locale);
   const interview = PACKS[order.pack as keyof typeof PACKS]?.includesInterview;
+  const orientation = order.pack === "ORIENTATION";
   return send({
     to: order.email,
     locale,
@@ -282,7 +283,7 @@ export function sendPaymentReceived(order: OrderLike) {
       },
       {
         t: "p",
-        v: interview ? fr ? "Vous recevrez le lien de connexion avant votre session. Envoyez-nous l'offre d'emploi à l'avance si vous en avez une : les questions sont construites à partir d'elle." : "You'll get the joining link before your session. Send us the job posting beforehand if you have one: the questions are built from it." : fr ? "Votre première version arrive sous quatre jours ouvrés." : "Your first draft lands within four working days.",
+        v: orientation ? fr ? "Vous recevrez le lien de connexion avant votre séance. D'ici là, passez les évaluations du centre d'évaluation à votre rythme : nous lirons vos résultats ensemble." : "You'll get the joining link before your session. Until then, take the assessments in the Assessment Center at your own pace: we will read your results together." : interview ? fr ? "Vous recevrez le lien de connexion avant votre session. Envoyez-nous l'offre d'emploi à l'avance si vous en avez une : les questions sont construites à partir d'elle." : "You'll get the joining link before your session. Send us the job posting beforehand if you have one: the questions are built from it." : fr ? "Votre première version arrive sous quatre jours ouvrés." : "Your first draft lands within four working days.",
       },
       { t: "cta", v: fr ? "Suivre mon dossier" : "Track my file", href: status(locale) },
     ],

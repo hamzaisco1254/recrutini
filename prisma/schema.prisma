@@ -12,6 +12,7 @@ enum Pack {
   CV_LINKEDIN
   INTERVIEW
   FULL
+  ORIENTATION
 }
 
 enum Language {
