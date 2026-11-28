@@ -7,6 +7,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const pairs: [string, number, MetadataRoute.Sitemap[number]["changeFrequency"]][] = [
     ["", 1, "weekly"],
+    ["/prepare", 0.95, "weekly"],
+    ["/orientation", 0.95, "weekly"],
     ["/book", 0.9, "weekly"],
     ["/sample-report", 0.8, "monthly"],
     ["/reviews", 0.6, "weekly"],

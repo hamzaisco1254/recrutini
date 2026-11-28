@@ -43,7 +43,7 @@ export function serviceJsonLd() {
     "@context": "https://schema.org",
     "@type": "OfferCatalog",
     name: `${BRAND.name} packs`,
-    url: `${SITE_URL}/#packs`,
+    url: `${SITE_URL}/prepare`,
     itemListElement: PACK_LIST.map((p, i) => ({
       "@type": "Offer",
       position: i + 1,

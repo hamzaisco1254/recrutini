@@ -10,6 +10,8 @@ import BankDetails from "@/components/BankDetails";
 import { hasTrackAccess } from "@/lib/track";
 import { getAdmin } from "@/lib/auth";
 import { localePath, packTitle, t, type Locale } from "@/lib/i18n";
+import { orderOpensAssessments } from "@/lib/orientation-access";
+import { ac } from "@/assessments/copy";
 
 export default async function StatusFilePage({
   locale,
@@ -133,6 +135,24 @@ export default async function StatusFilePage({
             </section>
           )}
         </div>
+
+        {order.pack === "ORIENTATION" && order.status !== "CANCELLED" && (
+          <section className="card pad-card" style={{ marginTop: 20, borderLeft: "4px solid #FFD22F" }}>
+            <h2 className="serif" style={{ fontSize: 21, margin: "0 0 10px" }}>
+              {ac(locale).lock.fileTitle}
+            </h2>
+            <p style={{ fontSize: 15, lineHeight: 1.62, color: "#3D3B34", margin: 0 }}>
+              {orderOpensAssessments(order) ? ac(locale).lock.fileOpen : ac(locale).lock.filePending}
+            </p>
+            {orderOpensAssessments(order) && (
+              <div style={{ marginTop: 16 }}>
+                <Link href={localePath(locale, "/assessments")} className="btn btn-primary btn-block-sm">
+                  {ac(locale).lock.fileCta}
+                </Link>
+              </div>
+            )}
+          </section>
+        )}
 
         {order.isStudent && order.status !== "CANCELLED" && (
           <section

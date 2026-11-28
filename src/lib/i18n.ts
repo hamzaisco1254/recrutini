@@ -830,7 +830,8 @@ export function stripLocale(pathname: string) {
 
 /** Pack title in the page's language, for file pages and emails. */
 export function packTitle(key: string, locale: Locale) {
-  return t(locale).packs.list.find((p) => p.key === key)?.title ?? key;
+  const c = t(locale).packs;
+  return [...c.list, c.orientation].find((p) => p.key === key)?.title ?? key;
 }
 
 /** Bank fields, labelled per locale, for the payment panel. */

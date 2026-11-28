@@ -1,132 +1,57 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-export type NavItem = { id: string; href: string; label: string };
-
 /**
- * The header's section links, aware of where the reader is.
+ * Navigation that knows which page it is on.
  *
- * On the landing page the link for the section currently under the header is
- * marked, so the bar works as a map and not just a menu. On any other page the
- * same links simply lead home to the right section.
+ * Every entry is a page of its own, never a section to scroll to, so the
+ * current page is simply the one whose address matches. A home address only
+ * matches itself; any other matches its own sub-pages too (/orientation and
+ * anything under it).
  */
-export function NavLinks({
-  items,
-  variant,
-  label,
-  onNavigate,
+function isCurrent(pathname: string, href: string) {
+  const path = pathname.replace(/\/$/, "") || "/";
+  const target = href.split(/[?#]/)[0].replace(/\/$/, "") || "/";
+  if (target === "/" || target === "/fr") return path === target;
+  return path === target || path.startsWith(`${target}/`);
+}
+
+export function ActiveLink({
+  href,
+  className,
+  children,
 }: {
-  items: NavItem[];
-  variant: "nav" | "panel";
-  label: string;
-  onNavigate?: () => void;
+  href: string;
+  className?: string;
+  children: React.ReactNode;
 }) {
-  const active = useActiveSection(items.map((i) => i.id));
-
-  const links = items.map((i) => (
-    <Link
-      key={i.id}
-      href={i.href}
-      data-id={i.id}
-      data-active={active === i.id ? "true" : undefined}
-      aria-current={active === i.id ? "location" : undefined}
-      onClick={onNavigate}
-    >
-      {i.label}
-    </Link>
-  ));
-
-  if (variant === "panel") {
-    return (
-      <nav className="menu-links" aria-label={label}>
-        {links}
-      </nav>
-    );
-  }
+  const pathname = usePathname() || "/";
+  const on = isCurrent(pathname, href);
   return (
-    <nav className="head-nav" aria-label={label}>
-      {links}
-    </nav>
+    <Link href={href} className={className} data-active={on ? "true" : undefined} aria-current={on ? "page" : undefined}>
+      {children}
+    </Link>
   );
 }
 
 /**
- * Which of the given section ids is under the reading line right now.
+ * The menu below desktop width: one button, one full-height sheet.
  *
- * The sections are sorted by their position on the page before they are
- * compared, never by the order they appear in the menu: the two differ (Packs
- * is listed first but sits below How it works), and comparing in menu order
- * made the last-listed section win every time, which is why clicking Packs
- * used to light up How it works.
- */
-function useActiveSection(ids: string[]) {
-  const [active, setActive] = useState<string | null>(null);
-  const key = ids.join("|");
-
-  useEffect(() => {
-    const present = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el));
-    if (present.length === 0) {
-      setActive(null);
-      return;
-    }
-    let raf = 0;
-    const measure = () => {
-      raf = 0;
-      const sections = [...present].sort((a, b) => top(a) - top(b));
-      // The reading line sits a third of the way down: a section counts as
-      // current once its top has crossed it, until the next one does.
-      const line = window.scrollY + window.innerHeight * 0.34;
-      let current: string | null = null;
-      for (const el of sections) {
-        if (top(el) <= line) current = el.id;
-      }
-      // Past the last section (footer), keep the last one lit rather than none.
-      const atBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 2;
-      if (atBottom) current = sections[sections.length - 1].id;
-      setActive(current);
-    };
-    const onScroll = () => {
-      if (!raf) raf = window.requestAnimationFrame(measure);
-    };
-    measure();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) window.cancelAnimationFrame(raf);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
-
-  return active;
-}
-
-/** Distance from the top of the document, whatever the element is nested in. */
-function top(el: HTMLElement) {
-  return el.getBoundingClientRect().top + window.scrollY;
-}
-
-/**
- * The menu on phones and small laptops: one button, one panel.
- *
- * The button says what it does and what state it is in; the panel closes on a
- * link, on Escape, on a tap outside it and when the window grows back to a
- * width where the full bar fits. While it is open the page behind it cannot
+ * The sheet opens under the header, so the logo, the language switch and the
+ * Book button stay in view. It closes on any link inside it, on Escape, on a
+ * tap outside, when the page changes and when the window grows back to a
+ * width where the bar fits. While it is open the page behind it cannot
  * scroll, and focus returns to the button on close.
  */
 export function MenuButton({
-  items,
   label,
   openLabel,
   closeLabel,
   children,
 }: {
-  items: NavItem[];
   label: string;
   openLabel: string;
   closeLabel: string;
@@ -135,11 +60,17 @@ export function MenuButton({
   const [open, setOpen] = useState(false);
   const btnRef = useRef<HTMLButtonElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
+  const pathname = usePathname();
 
   const close = useCallback(() => {
     setOpen(false);
     btnRef.current?.focus();
   }, []);
+
+  // A new page closes the sheet.
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -151,15 +82,14 @@ export function MenuButton({
       if (!panelRef.current?.contains(t) && !btnRef.current?.contains(t)) setOpen(false);
     };
     const onResize = () => {
-      if (window.innerWidth > 1180) setOpen(false);
+      if (window.innerWidth > 960) setOpen(false);
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("mousedown", onDown);
     window.addEventListener("resize", onResize);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    // Move focus into the panel so the keyboard lands where the eye does.
-    panelRef.current?.querySelector<HTMLElement>("a,button")?.focus();
+    panelRef.current?.querySelector<HTMLElement>("a,button")?.focus({ preventScroll: true });
     return () => {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("mousedown", onDown);
@@ -184,7 +114,7 @@ export function MenuButton({
           <i />
           <i />
         </span>
-        <span className="menu-word">{openLabel}</span>
+        <span className="menu-word">{open ? closeLabel : openLabel}</span>
       </button>
 
       {open && <div className="menu-scrim" aria-hidden="true" />}
@@ -192,12 +122,18 @@ export function MenuButton({
       <div
         id="site-menu"
         ref={panelRef}
-        className="menu-panel"
+        className="menu-panel menu-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-label={label}
         data-open={open ? "true" : undefined}
         hidden={!open}
+        // Any link inside closes the sheet, including one to the page already open.
+        onClick={(e) => {
+          if ((e.target as HTMLElement).closest("a")) setOpen(false);
+        }}
       >
-        <NavLinks items={items} variant="panel" label={label} onNavigate={() => setOpen(false)} />
-        <div className="menu-foot">{children}</div>
+        <div className="menu-sheet-in">{children}</div>
       </div>
     </>
   );

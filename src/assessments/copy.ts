@@ -8,10 +8,30 @@ import type { ValidationStatus } from "./types";
 
 const en = {
   nav: "Assessments",
+  lock: {
+    title: "Part of professional orientation",
+    body: "The assessments are taken as part of the orientation service, so that a work psychologist reads your results with you. They open as soon as your orientation booking is paid.",
+    discover: "Discover orientation",
+    book: "Book orientation · 100 dt",
+    booked: "Already booked? Open your file",
+    openTitle: "Your Assessment Center is open.",
+    openBody: "Take the assessments before your session, at your own pace. Your answers are saved as you go.",
+    openAdmin: "Signed in as admin: you can start an assessment to try it.",
+    more: "Read more",
+    start: "Read more and start",
+    locked: "The assessments open with a paid orientation booking. Already booked and paid? Open your file first, then come back.",
+    fileTitle: "Your Assessment Center",
+    fileOpen: "It is open. Take the assessments before your session; your answers are saved as you go.",
+    filePending: "It opens as soon as your payment is confirmed. Then take the assessments before your session.",
+    fileCta: "Open the Assessment Center",
+    shareMine: "Share with my psychologist",
+    shareMineLead: (ref: string) =>
+      `One click shares this report with the psychologist handling your orientation booking ${ref}. You can withdraw it at any time.`,
+  },
   center: {
     metaTitle: "Assessment Center",
     metaDesc:
-      "Career interests, personality and reasoning practice. A small set of scientifically supported, openly licensed assessments, with honest limits. No account needed.",
+      "Career interests, personality and reasoning practice. A small set of scientifically supported, openly licensed assessments, with honest limits, included in the professional orientation service.",
     eyebrow: "Assessment Center",
     h1: "Know yourself before the interview does.",
     lead: "A small set of assessments chosen for their evidence, not their number. Each one tells you what it measures, where its evidence comes from and what it cannot tell you.",
@@ -222,10 +242,30 @@ type Copy = typeof en;
 
 const fr: Copy = {
   nav: "Tests",
+  lock: {
+    title: "Inclus dans l'orientation professionnelle",
+    body: "Les évaluations font partie du service d'orientation, pour qu'un psychologue du travail lise vos résultats avec vous. Elles s'ouvrent dès que votre réservation d'orientation est payée.",
+    discover: "Découvrir l'orientation",
+    book: "Réserver l'orientation · 100 dt",
+    booked: "Déjà réservé ? Ouvrez votre dossier",
+    openTitle: "Votre centre d'évaluation est ouvert.",
+    openBody: "Passez les évaluations avant votre séance, à votre rythme. Vos réponses sont enregistrées au fur et à mesure.",
+    openAdmin: "Connecté en administrateur : vous pouvez lancer une évaluation pour l'essayer.",
+    more: "En savoir plus",
+    start: "En savoir plus et commencer",
+    locked: "Les évaluations s'ouvrent avec une réservation d'orientation payée. Déjà réservé et payé ? Ouvrez d'abord votre dossier, puis revenez.",
+    fileTitle: "Votre centre d'évaluation",
+    fileOpen: "Il est ouvert. Passez les évaluations avant votre séance ; vos réponses sont enregistrées au fur et à mesure.",
+    filePending: "Il s'ouvre dès que votre paiement est confirmé. Passez ensuite les évaluations avant votre séance.",
+    fileCta: "Ouvrir le centre d'évaluation",
+    shareMine: "Partager avec mon psychologue",
+    shareMineLead: (ref: string) =>
+      `Un clic partage ce rapport avec le psychologue qui suit votre réservation d'orientation ${ref}. Vous pouvez revenir sur ce choix à tout moment.`,
+  },
   center: {
     metaTitle: "Centre d'évaluation",
     metaDesc:
-      "Intérêts professionnels, personnalité et entraînement au raisonnement. Un petit ensemble d'évaluations fondées scientifiquement et sous licence ouverte, avec leurs limites clairement dites. Sans compte.",
+      "Intérêts professionnels, personnalité et entraînement au raisonnement. Un petit ensemble d'évaluations fondées scientifiquement et sous licence ouverte, avec leurs limites clairement dites, inclus dans le service d'orientation professionnelle.",
     eyebrow: "Centre d'évaluation",
     h1: "Mieux vous connaître, avant que l'entretien ne s'en charge.",
     lead: "Un petit nombre d'évaluations choisies pour leurs preuves, pas pour leur nombre. Chacune dit ce qu'elle mesure, d'où viennent ses preuves et ce qu'elle ne peut pas vous dire.",

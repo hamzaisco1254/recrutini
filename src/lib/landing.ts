@@ -88,7 +88,7 @@ const en: LandingCopy = {
       chips: ["One-to-one session", "Assessment Center", "Complete follow-up"],
       price: "100 dt",
       cta: "Book orientation",
-      more: "How it works",
+      more: "Discover orientation",
     },
   },
   prepare: {
@@ -157,7 +157,7 @@ const fr: LandingCopy = {
       chips: ["Séance individuelle", "Centre d'évaluation", "Suivi complet"],
       price: "100 dt",
       cta: "Réserver l'orientation",
-      more: "Comment ça marche",
+      more: "Découvrir l'orientation",
     },
   },
   prepare: {

@@ -47,7 +47,20 @@ export function BookButton({
  * on a phone the header CTA is a long scroll away by the time anyone is
  * convinced. It hides itself on the booking page, where it would be noise.
  */
-export function StickyBookBar({ hidden = false, locale = "en" }: { hidden?: boolean; locale?: Locale }) {
+export function StickyBookBar({
+  hidden = false,
+  locale = "en",
+  pack,
+  price,
+  note,
+}: {
+  hidden?: boolean;
+  locale?: Locale;
+  /** On a service page the bar books that service and shows its price. */
+  pack?: string;
+  price?: string;
+  note?: string;
+}) {
   const c = t(locale);
   // The hero already carries a booking button; the bar slides in once that
   // button has scrolled away, so the first screen is never covered twice.
@@ -68,8 +81,8 @@ export function StickyBookBar({ hidden = false, locale = "en" }: { hidden?: bool
     <div className="sticky-book only-sm" aria-label={c.common.bookAria} data-show={show ? "true" : undefined}>
       <div className="sticky-book-inner">
         <div className="sticky-book-copy">
-          <strong>{c.sticky.price}</strong>
-          <span>{c.sticky.note}</span>
+          <strong>{price ?? c.sticky.price}</strong>
+          <span>{note ?? c.sticky.note}</span>
         </div>
         {wa && (
           <a
@@ -84,9 +97,9 @@ export function StickyBookBar({ hidden = false, locale = "en" }: { hidden?: bool
           </a>
         )}
         <Link
-          href={localePath(locale, "/book")}
+          href={pack ? `${localePath(locale, "/book")}?pack=${pack}` : localePath(locale, "/book")}
           className="btn btn-yellow sticky-book-btn"
-          onClick={() => track("book_click", { where: "sticky_bar", pack: "none" })}
+          onClick={() => track("book_click", { where: "sticky_bar", pack: pack ?? "none" })}
         >
           {c.sticky.book}
         </Link>

@@ -52,6 +52,11 @@ export async function grantTrackAccess(ref: string) {
   });
 }
 
+/** Every order reference this browser has proved it owns. */
+export async function trackedRefs() {
+  return readPasses();
+}
+
 export async function hasTrackAccess(ref: string) {
   return (await readPasses()).includes(ref);
 }

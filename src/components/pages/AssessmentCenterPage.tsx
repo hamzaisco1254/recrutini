@@ -15,6 +15,7 @@ import {
   statusOf,
 } from "@/assessments/registry";
 import { openByCode } from "@/server/assessments";
+import { orientationAccess } from "@/lib/orientation-access";
 
 export function assessmentCenterMetadata(locale: Locale): Metadata {
   const c = ac(locale).center;
@@ -45,6 +46,7 @@ export default async function AssessmentCenterPage({
 }) {
   const c = ac(locale);
   const { e, deleted } = await searchParams;
+  const access = await orientationAccess();
 
   // Only what this browser already holds a pass for. Nothing is listed by IP,
   // by account or by anything else that would identify a person.
@@ -76,6 +78,14 @@ export default async function AssessmentCenterPage({
         {c.center.h1}
       </h1>
       <p className="ac-lead">{c.center.lead}</p>
+
+      {access ? (
+        <div className="ac-open" role="status">
+          <b>{c.lock.openTitle}</b> {access.admin && !access.ref ? c.lock.openAdmin : c.lock.openBody}
+        </div>
+      ) : (
+        <LockCard locale={locale} />
+      )}
 
       <div className="ac-principles">
         {c.center.principles.map(([k, v]) => (
@@ -115,8 +125,11 @@ export default async function AssessmentCenterPage({
                   {adminLocale(i, locale) !== locale && <span className="badge">{c.info.englishOnly}</span>}
                 </div>
                 <div>
-                  <Link href={localePath(locale, `/assessments/${i.slug}`)} className="btn btn-primary btn-block-sm">
-                    {c.center.open}
+                  <Link
+                    href={localePath(locale, `/assessments/${i.slug}`)}
+                    className={`btn ${access ? "btn-primary" : "btn-ghost"} btn-block-sm`}
+                  >
+                    {access ? c.lock.start : c.lock.more}
                   </Link>
                 </div>
               </article>
@@ -237,5 +250,44 @@ export default async function AssessmentCenterPage({
         </details>
       </section>
     </AssessShell>
+  );
+}
+
+/** Shown to everyone without a paid orientation booking. */
+export function LockCard({ locale, compact = false }: { locale: Locale; compact?: boolean }) {
+  const c = ac(locale);
+  const Title = compact ? "h3" : "h2";
+  return (
+    <div className="ac-lock">
+      <span className="ac-lock-icon">
+        <LockIcon />
+      </span>
+      <div>
+        <Title>{c.lock.title}</Title>
+        <p>{c.lock.body}</p>
+        <div className="ac-lock-actions">
+          <Link href={`${localePath(locale, "/book")}?pack=ORIENTATION`} className="btn btn-yellow">
+            {c.lock.book}
+          </Link>
+          <Link href={localePath(locale, "/orientation")}>{c.lock.discover}</Link>
+          <Link href={localePath(locale, "/status")}>{c.lock.booked}</Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function LockIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path
+        d="M7 10.5V8a5 5 0 0 1 10 0v2.5M6 10.5h12a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8.5a1 1 0 0 1 1-1zM12 15v2.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }

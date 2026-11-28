@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { track } from "@vercel/analytics";
 import HeroField, { type FieldShape } from "./HeroField";
@@ -17,11 +18,13 @@ const ORDER: FieldShape[] = ["path", "compass", "page"];
  */
 export default function HeroStage({
   copy,
-  children,
+  prepareHref,
+  orientHref,
 }: {
   copy: LandingCopy["hero"];
-  /** Extra actions for the button row, rendered by the server. */
-  children?: React.ReactNode;
+  /** The two service pages. */
+  prepareHref: string;
+  orientHref: string;
 }) {
   const [shape, setShape] = useState<FieldShape>("path");
   const held = useRef(false);
@@ -76,25 +79,24 @@ export default function HeroStage({
         <p className="lp-sub">{copy.sub}</p>
 
         <div className="lp-ctas">
-          <a
-            href="#prepare"
+          <Link
+            href={prepareHref}
             className="btn btn-primary btn-lg lp-cta"
             onClick={() => track("hero_path", { path: "prepare" })}
             {...show("page")}
           >
             {copy.ctaPrepare}
             <Arrow />
-          </a>
-          <a
-            href="#orientation"
+          </Link>
+          <Link
+            href={orientHref}
             className="btn btn-ghost btn-lg lp-cta"
             onClick={() => track("hero_path", { path: "orient" })}
             {...show("compass")}
           >
             {copy.ctaOrient}
             <Arrow />
-          </a>
-          {children}
+          </Link>
         </div>
 
       </div>

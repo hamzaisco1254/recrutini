@@ -111,7 +111,7 @@ export default function SampleReportPage({ locale }: { locale: Locale }) {
           </p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
             <BookButton where="sample_report" pack="INTERVIEW" label={c.cta} locale={locale} />
-            <Link href={`${localePath(locale, "/")}#packs`} className="btn btn-ghost btn-block-sm">
+            <Link href={`${localePath(locale, "/prepare")}#packs`} className="btn btn-ghost btn-block-sm">
               {c.seeAll}
             </Link>
           </div>

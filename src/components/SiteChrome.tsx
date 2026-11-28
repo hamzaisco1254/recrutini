@@ -2,7 +2,9 @@ import Link from "next/link";
 import { BRAND, whatsappLink } from "@/lib/brand";
 import { localePath, t, type Locale } from "@/lib/i18n";
 import LangPick from "./LangPick";
-import { MenuButton, NavLinks, StickyHeader, type NavItem } from "./SiteNav";
+import { ActiveLink, MenuButton, StickyHeader } from "./SiteNav";
+import { services } from "@/lib/services";
+import { landing } from "@/lib/landing";
 
 /**
  * The R of Libre Caslon Display — the same face the wordmark is set in —
@@ -56,61 +58,103 @@ export function Logo({ dark = false, size = 34 }: { dark?: boolean; size?: numbe
 export function SiteHeader({
   dark = false,
   locale = "en",
-  reviewsOnPage = false,
 }: {
   dark?: boolean;
   locale?: Locale;
+  /** Kept for callers written before every entry became a page. */
   reviewsOnPage?: boolean;
 }) {
   const c = t(locale);
+  const m = services(locale).menu;
   const base = localePath(locale, "/");
-  // The two services first, then the rest in the order the page shows it.
-  // Reviews is the one conditional entry: it becomes an anchor only once
-  // there are reviews on the page to anchor to.
-  const items: NavItem[] = [
-    { id: "prepare", href: `${base}#prepare`, label: c.nav.prepare },
-    { id: "orientation", href: `${base}#orientation`, label: c.nav.orientation },
-    // The one entry that is a page of its own, not a section of the landing.
-    { id: "assessments", href: localePath(locale, "/assessments"), label: c.nav.assessments },
-    {
-      id: "reviews",
-      href: reviewsOnPage ? `${base}#reviews` : localePath(locale, "/reviews"),
-      label: c.nav.reviews,
-    },
-    { id: "founder", href: `${base}#founder`, label: c.nav.founder },
-    { id: "faq", href: `${base}#faq`, label: c.nav.faq },
-  ];
+  const prepare = localePath(locale, "/prepare");
+  const orient = localePath(locale, "/orientation");
+  const book = localePath(locale, "/book");
+  const wa = whatsappLink(
+    locale === "fr" ? "Bonjour, j'ai une question sur Recrutini." : "Hello, I have a question about Recrutini.",
+  );
+
   return (
     <StickyHeader dark={dark}>
       <div className="wrap site-head">
         <div className="head-brand">
-          <Link href={base} style={{ display: "inline-flex", padding: "6px 0" }}>
+          <Link href={base} style={{ display: "inline-flex", padding: "6px 0" }} aria-label={`${BRAND.name}, ${m.home}`}>
             <Logo dark={dark} />
           </Link>
-          <span className="head-tagline">{c.common.tagline}</span>
         </div>
-        <NavLinks items={items} variant="nav" label={c.nav.sectionsLabel} />
+
+        {/* Desktop: the two services, numbered, then reviews. Every entry is a page. */}
+        <nav className="head-nav nv" aria-label={c.nav.sectionsLabel}>
+          <ActiveLink href={prepare} className="nv-link">
+            <span className="nv-n">{m.prepare.k}</span>
+            {m.prepare.title}
+          </ActiveLink>
+          <ActiveLink href={orient} className="nv-link">
+            <span className="nv-n">{m.orient.k}</span>
+            {m.orient.title}
+          </ActiveLink>
+          <ActiveLink href={localePath(locale, "/reviews")} className="nv-link">
+            {m.reviews}
+          </ActiveLink>
+        </nav>
+
         <div className="head-actions">
+          <ActiveLink href={localePath(locale, "/status")} className="nv-file">
+            {m.track}
+          </ActiveLink>
           <LangPick locale={locale} dark={dark} label={c.nav.switchLabel} />
-          <Link href={localePath(locale, "/book")} className={`btn head-btn ${dark ? "btn-yellow" : "btn-primary"}`}>
+          <Link href={book} className={`btn head-btn ${dark ? "btn-yellow" : "btn-primary"}`}>
             {c.nav.book}
           </Link>
-          {/* Below the width where seven links fit, the same links live here. */}
-          <MenuButton
-            items={items}
-            label={c.nav.menuLabel}
-            openLabel={c.nav.menu}
-            closeLabel={c.nav.closeMenu}
-          >
-            <Link href={localePath(locale, "/book")} className="btn btn-primary btn-block-sm">
-              {c.common.book}
-            </Link>
-            <Link href={localePath(locale, "/status")} className="menu-minor">
-              {c.footer.track}
-            </Link>
-            <a href={`mailto:${BRAND.email}`} className="menu-minor">
-              {BRAND.email}
-            </a>
+
+          {/* Phones and tablets: the same pages, as a sheet. */}
+          <MenuButton label={c.nav.menuLabel} openLabel={c.nav.menu} closeLabel={c.nav.closeMenu}>
+            <p className="ms-label">{m.servicesLabel}</p>
+            <ActiveLink href={prepare} className="ms-svc">
+              <span className="ms-n">{m.prepare.k}</span>
+              <span className="ms-main">
+                <b>{m.prepare.title}</b>
+                <span>{m.prepare.who}</span>
+              </span>
+              <span className="ms-price">{m.prepare.price}</span>
+              <Chevron />
+            </ActiveLink>
+            <ActiveLink href={orient} className="ms-svc ms-svc-ink">
+              <span className="ms-n">{m.orient.k}</span>
+              <span className="ms-main">
+                <b>{m.orient.title}</b>
+                <span>{m.orient.who}</span>
+              </span>
+              <span className="ms-price">{m.orient.price}</span>
+              <Chevron />
+            </ActiveLink>
+
+            <p className="ms-label">{m.moreLabel}</p>
+            <nav className="ms-links" aria-label={m.moreLabel}>
+              <ActiveLink href={base}>{m.home}</ActiveLink>
+              <ActiveLink href={localePath(locale, "/reviews")}>{m.reviews}</ActiveLink>
+              <ActiveLink href={localePath(locale, "/status")}>{m.track}</ActiveLink>
+              <ActiveLink href={localePath(locale, "/assessments")}>
+                {m.assessments}
+                <small>{m.assessmentsNote}</small>
+              </ActiveLink>
+            </nav>
+
+            <div className="ms-foot">
+              <Link href={book} className="btn btn-yellow btn-lg ms-book">
+                {c.common.book}
+              </Link>
+              <p className="ms-ask">
+                {m.ask}{" "}
+                {wa ? (
+                  <a href={wa} target="_blank" rel="noreferrer">
+                    WhatsApp
+                  </a>
+                ) : null}
+                {wa ? " · " : ""}
+                <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+              </p>
+            </div>
           </MenuButton>
         </div>
       </div>
@@ -118,9 +162,18 @@ export function SiteHeader({
   );
 }
 
+function Chevron() {
+  return (
+    <svg className="ms-chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+      <path d="M6 3.5l4.5 4.5L6 12.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
   const c = t(locale);
-  const base = localePath(locale, "/");
+  const m = services(locale).menu;
+  const l = landing(locale);
   const wa = whatsappLink(
     locale === "fr"
       ? "Bonjour, j'ai une question sur Recrutini."
@@ -135,11 +188,11 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
             <p className="cta-panel-p">{c.footer.sub}</p>
           </div>
           <div className="cta-panel-actions">
-            <Link href={`${base}#services`} className="btn btn-yellow btn-block-sm">
-              {c.footer.cta1}
+            <Link href={localePath(locale, "/prepare")} className="btn btn-yellow btn-block-sm">
+              {l.paths.prepare.cta}
             </Link>
-            <Link href={`${localePath(locale, "/book")}?pack=INTERVIEW`} className="btn btn-on-ink btn-block-sm">
-              {c.footer.cta2}
+            <Link href={localePath(locale, "/orientation")} className="btn btn-on-ink btn-block-sm">
+              {l.paths.orient.more}
             </Link>
           </div>
         </div>
@@ -148,9 +201,11 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
             <Logo size={26} /> <span className="foot-tag">{c.footer.tagline}</span>
           </span>
           <nav className="foot-links" aria-label="Footer">
-            <Link href={localePath(locale, "/status")}>{c.footer.track}</Link>
-            <Link href={localePath(locale, "/assessments")}>{c.nav.assessments}</Link>
+            <Link href={localePath(locale, "/prepare")}>{m.prepare.title}</Link>
+            <Link href={localePath(locale, "/orientation")}>{m.orient.title}</Link>
             <Link href={localePath(locale, "/reviews")}>{c.footer.reviews}</Link>
+            <Link href={localePath(locale, "/status")}>{m.track}</Link>
+            <Link href={localePath(locale, "/assessments")}>{m.assessments}</Link>
             <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
             {wa && (
               <a href={wa} target="_blank" rel="noreferrer">

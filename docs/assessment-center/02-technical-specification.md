@@ -101,8 +101,16 @@ Design choices:
 
 ### Access control
 
+Starting a sitting requires a paid Orientation order: the browser must hold the
+order-file pass (`recrutini_track`, obtained with the order reference and its email)
+for an order whose pack is `ORIENTATION`, payment `PAID` and status not `CANCELLED`
+(`src/lib/orientation-access.ts`). The admin may also start one. The order is checked
+at start and is not written on the sitting.
+
 | Actor | Can do |
 | --- | --- |
+| Visitor without a paid orientation booking | Read the catalogue and the information pages; cannot start |
+| Orientation client (paid) | Start a sitting; share a report with their psychologist in one click |
 | Candidate holding the code | Open, resume, read, share, stop sharing, delete |
 | Anyone else | Nothing. A code has 40 random bits and lookups by code are rate-limited. |
 | Coach (admin) | Read a report only while the candidate shares it. Sharing requires the candidate's own order reference and the email of that order. |

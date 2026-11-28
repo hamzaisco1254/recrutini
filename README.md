@@ -33,7 +33,7 @@ Payment is offline: bank transfer, D17 or cash. Nothing is charged online; you m
 
 ## Assessment Center
 
-`/assessments` and `/fr/assessments`: a small set of assessments a candidate can take without an account.
+`/assessments` and `/fr/assessments`: the assessments included in the professional orientation service. Anyone can read about them; only a browser holding a paid Orientation order (or the admin) can start one, checked in `src/lib/orientation-access.ts`.
 
 | Module | Instrument | Status shown to candidates |
 | --- | --- | --- |

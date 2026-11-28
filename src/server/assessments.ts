@@ -7,6 +7,7 @@ import { isLocale, localePath, type Locale } from "@/lib/i18n";
 import { normalizeRef } from "@/lib/ref";
 import { clearAttempts, clientKey, noteAttempt, tooManyAttempts } from "@/lib/track";
 import { canOpenAssessment, forgetAssessment, grantAssessment } from "@/lib/assess-access";
+import { orientationAccess } from "@/lib/orientation-access";
 import { makeCode, normalizeCode } from "@/assessments/code";
 import { cleanAnswers, itemIds, score } from "@/assessments/engine";
 import { adminLocale, instrumentById, instrumentBySlug } from "@/assessments/registry";
@@ -42,6 +43,13 @@ export async function startAssessment(formData: FormData) {
   const slug = String(formData.get("slug") ?? "");
   const meta = instrumentBySlug(slug);
   if (!meta) redirect(localePath(locale, "/assessments"));
+
+  // The assessments belong to the orientation service: no paid orientation
+  // booking held by this browser, no sitting. Checked here, on the server,
+  // whatever the page showed.
+  if (!(await orientationAccess())) {
+    redirect(localePath(locale, `/assessments/${meta.slug}?e=locked#start`));
+  }
 
   // Consent is required, and checked here as well as in the browser.
   if (formData.get("consent") !== "on") {
@@ -231,6 +239,25 @@ export async function shareWithCoach(formData: FormData) {
   }
   if (!ok) redirect(back("share=bad"));
   clearAttempts(key);
+  redirect(back("share=on"));
+}
+
+/**
+ * One-click share for an orientation client: the order is the one this
+ * browser already holds the pass for, so nothing has to be typed again.
+ */
+export async function shareWithMyOrientation(formData: FormData) {
+  const locale = localeOf(formData.get("locale"));
+  const code = normalizeCode(String(formData.get("code") ?? ""));
+  if (!code || !(await canOpenAssessment(code))) redirect(localePath(locale, "/assessments"));
+  const back = (q: string) => localePath(locale, `/assessments/report/${code}?${q}#share`);
+  const access = await orientationAccess();
+  if (!access?.ref) redirect(back("share=bad"));
+  try {
+    await prisma.assessmentSession.update({ where: { code }, data: { sharedOrderRef: access.ref } });
+  } catch {
+    redirect(back("share=bad"));
+  }
   redirect(back("share=on"));
 }
 

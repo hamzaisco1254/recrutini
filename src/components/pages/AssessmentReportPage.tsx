@@ -11,7 +11,8 @@ import { ac } from "@/assessments/copy";
 import { normalizeCode } from "@/assessments/code";
 import { instrumentById, statusOf } from "@/assessments/registry";
 import type { AssessmentResult } from "@/assessments/types";
-import { deleteAssessment, shareWithCoach, stopSharing } from "@/server/assessments";
+import { deleteAssessment, shareWithCoach, shareWithMyOrientation, stopSharing } from "@/server/assessments";
+import { orientationAccess } from "@/lib/orientation-access";
 
 const LANGUAGE_NAME: Record<Locale, Record<Locale, string>> = {
   en: { en: "English", fr: "French" },
@@ -48,6 +49,7 @@ export default async function AssessmentReportPage({
 
   const c = ac(locale);
   const result = session.result as unknown as AssessmentResult;
+  const mine = (await orientationAccess())?.ref ?? null;
   const taken: Locale = isLocale(session.locale) ? session.locale : "en";
   const status = statusOf(meta, taken);
   const title =
@@ -128,6 +130,17 @@ export default async function AssessmentReportPage({
                 <SubmitButton className="btn btn-ghost btn-block-sm">
                   {c.report.shareStop}
                 </SubmitButton>
+              </div>
+            </form>
+          ) : mine ? (
+            <form action={shareWithMyOrientation} style={{ display: "grid", gap: 14 }}>
+              <input type="hidden" name="locale" value={locale} />
+              <input type="hidden" name="code" value={session.code} />
+              <p className="ac-p" style={{ margin: 0 }}>
+                {c.lock.shareMineLead(mine)}
+              </p>
+              <div>
+                <SubmitButton className="btn btn-primary btn-block-sm">{c.lock.shareMine}</SubmitButton>
               </div>
             </form>
           ) : (
