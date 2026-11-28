@@ -97,7 +97,6 @@ export default function HeroStage({
           {children}
         </div>
 
-        <p className="lp-note">{copy.note}</p>
       </div>
 
       <div className="lp-fig" aria-hidden="true">

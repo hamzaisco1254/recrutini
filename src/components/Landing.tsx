@@ -4,7 +4,6 @@ import { BRAND, FOUNDER, STUDENT_OFFER } from "@/lib/brand";
 import { prisma } from "@/lib/db";
 import ReviewCard, { Stars, type PublicReview } from "@/components/ReviewCard";
 import { AskFirst, BookButton, StickyBookBar } from "@/components/BookCta";
-import { PlayButton } from "@/components/PromoVideo";
 import ContactForm from "@/components/ContactForm";
 import HeroStage, { Arrow } from "@/components/landing/HeroStage";
 import { CountUp, Reveal } from "@/components/landing/Motion";
@@ -116,9 +115,7 @@ export default async function Landing({ locale }: { locale: Locale }) {
       <SiteHeader locale={locale} reviewsOnPage={reviews.length > 0} />
       <main>
         {/* 1. Two lines, two doors */}
-        <HeroStage copy={l.hero}>
-          <PlayButton locale={locale} variant="light" />
-        </HeroStage>
+        <HeroStage copy={l.hero} />
 
         {/* 2. Four figures the site can stand behind */}
         <section className="lp-counters" aria-label={c.proof.leadStrong}>

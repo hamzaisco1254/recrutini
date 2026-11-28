@@ -21,7 +21,6 @@ export type LandingCopy = {
     sub: string;
     ctaPrepare: string;
     ctaOrient: string;
-    note: string;
     figures: { path: string; compass: string; page: string };
     fig: string;
   };
@@ -60,7 +59,6 @@ const en: LandingCopy = {
     sub: "Career orientation with a work psychologist. CV and interview preparation with a recruiter.",
     ctaPrepare: "Prepare my application",
     ctaOrient: "Find my direction",
-    note: "From 20 dt · Free for PFE students · Same-day reply",
     figures: { path: "The way up", compass: "Your direction", page: "Your file" },
     fig: "Fig.",
   },
@@ -130,7 +128,6 @@ const fr: LandingCopy = {
     sub: "L'orientation professionnelle avec un psychologue du travail. La préparation du CV et de l'entretien avec un recruteur.",
     ctaPrepare: "Préparer ma candidature",
     ctaOrient: "Trouver ma voie",
-    note: "À partir de 20 dt · Gratuit pour les étudiants en PFE · Réponse le jour même",
     figures: { path: "La progression", compass: "Votre direction", page: "Votre dossier" },
     fig: "Fig.",
   },

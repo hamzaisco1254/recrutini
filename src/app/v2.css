@@ -291,13 +291,6 @@ html[data-js] .rv[data-in] {
 .lp-hero .btn-ghost:hover {
   background: var(--black);
 }
-.lp-note {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.03em;
-  color: var(--faint);
-  margin: 22px 0 0;
-}
 .lp-fig {
   position: absolute;
   right: max(var(--pad), calc((100vw - 1200px) / 2 + var(--pad)));
