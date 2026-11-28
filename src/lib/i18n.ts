@@ -39,6 +39,7 @@ export type Copy = {
   nav: {
     packs: string; process: string; interview: string; why: string;
     founder: string; reviews: string; faq: string; contact: string; track: string; book: string;
+    assessments: string;
     switchTo: string; switchLabel: string; sectionsLabel: string;
     menu: string; closeMenu: string; menuLabel: string;
   };
@@ -151,6 +152,7 @@ const en: Copy = {
   nav: {
     packs: "Packs", process: "How it works", interview: "Mock interview", why: "Why a human",
     founder: "Founder", reviews: "Reviews", faq: "FAQ", contact: "Contact", track: "Track my order", book: "Book",
+    assessments: "Assessments",
     switchTo: "Français", switchLabel: "Language", sectionsLabel: "Sections",
     menu: "Menu", closeMenu: "Close menu", menuLabel: "Site menu",
   },
@@ -469,6 +471,7 @@ const fr: Copy = {
   nav: {
     packs: "Formules", process: "Comment ça marche", interview: "Entretien blanc", why: "Pourquoi un humain",
     founder: "Fondateur", reviews: "Avis", faq: "FAQ", contact: "Contact", track: "Suivre ma commande", book: "Réserver",
+    assessments: "Tests",
     switchTo: "English", switchLabel: "Langue", sectionsLabel: "Sections",
     menu: "Menu", closeMenu: "Fermer le menu", menuLabel: "Menu du site",
   },

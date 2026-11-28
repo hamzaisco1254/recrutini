@@ -31,6 +31,60 @@ Built with Next.js 16 (App Router), Prisma and Neon Postgres, in English and Fre
 
 Payment is offline: bank transfer, D17 or cash. Nothing is charged online; you mark orders as paid.
 
+## Assessment Center
+
+`/assessments` and `/fr/assessments`: a small set of assessments a candidate can take without an account.
+
+| Module | Instrument | Status shown to candidates |
+| --- | --- | --- |
+| Career interests | O*NET® Interest Profiler Short Form, 60 items | Validated instrument. Items in English only, with a French interface and report |
+| Personality | IPIP-NEO-120, 120 items | English: validated instrument. French: adaptation, not yet validated |
+| Reasoning practice | 18 original Recrutini items | Experimental practice, not a test |
+| Professional situations | none | In development, not offered |
+
+The reasoning behind every choice is in `docs/assessment-center/`:
+
+- `01-scientific-audit.md`: each instrument considered, its evidence, its licence, and its status.
+- `02-technical-specification.md`: architecture, database, scoring rules, report contents.
+- `03-validation-roadmap.md`: what must happen before anything else is released.
+
+How it is built:
+
+- Everything lives in `src/assessments/`. One folder per instrument (items, scoring, interpretation
+  content) plus one entry in `registry.ts`. Adding or removing an instrument is those two steps.
+- A sitting is one row in `AssessmentSession`. It holds no name, email or phone. The candidate holds a
+  private code (`AS-XXXX-XXXX`) and the browser a signed pass; nothing else opens a result.
+- Scoring runs on the server only. The reasoning answer key (`reasoning/key.ts`) is `server-only` and
+  never reaches the browser before a report exists.
+- Results are raw scores. No percentile and no comparison with other people is shown, because no norm
+  sample fits Tunisian candidates.
+- A candidate can share a report with the coach on their own order (it then appears on that order in
+  the admin), withdraw the share, or delete the result. The daily cron deletes results 12 months after
+  completion and unfinished sittings after 30 days.
+- Assessments are for adults: the candidate confirms being 18 or older before starting.
+
+Rules that must survive future edits:
+
+- Never mark a translation or a Recrutini-written exercise as `validated` in `registry.ts`, and never
+  quote a reliability or validity figure that was not read in its source. A test enforces the first.
+- Changing an item's wording, order or scoring changes the instrument: bump its `version`.
+- **Do not translate, reword, reorder or drop the O*NET items.** Under the O*NET Tools Developer
+  License a translation is adapted material, and a validation study is required before it is released.
+  That is why the interest inventory exists in English only.
+- The O*NET notice must stay on every page that shows O*NET content, on the first screen of the
+  sitting and in this file (licence condition).
+- Do not add items from a commercial test (JVIS, SDS, Strong, Raven's and so on) without a licence.
+
+O*NET notice: this product includes information from the O*NET Career Exploration Tools by the U.S.
+Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the O*NET Tools
+Developer License. This product includes information from the O*NET 31.0 Database by USDOL/ETA. Used
+under the CC BY 4.0 license. O*NET® is a trademark of USDOL/ETA. Recrutini has modified all or some
+of this information. USDOL/ETA has not approved, endorsed, or tested these modifications. See
+"Modifications and disclaimers" on `/assessments/career-interests`.
+
+After pulling this change, create the new table once with `npx prisma db push`. Run the scoring tests
+with `npm test`.
+
 ## Deploying to Vercel
 
 1. **Create the database.** In the Vercel dashboard, go to **Storage → Create Database → Neon

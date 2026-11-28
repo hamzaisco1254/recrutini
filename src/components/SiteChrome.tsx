@@ -76,6 +76,8 @@ export function SiteHeader({
       href: reviewsOnPage ? `${base}#reviews` : localePath(locale, "/reviews"),
       label: c.nav.reviews,
     },
+    // The one entry that is a page of its own, not a section of the landing.
+    { id: "assessments", href: localePath(locale, "/assessments"), label: c.nav.assessments },
     { id: "why", href: `${base}#why`, label: c.nav.why },
     { id: "founder", href: `${base}#founder`, label: c.nav.founder },
     { id: "faq", href: `${base}#faq`, label: c.nav.faq },
@@ -150,6 +152,7 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
           </span>
           <nav className="foot-links" aria-label="Footer">
             <Link href={localePath(locale, "/status")}>{c.footer.track}</Link>
+            <Link href={localePath(locale, "/assessments")}>{c.nav.assessments}</Link>
             <Link href={localePath(locale, "/reviews")}>{c.footer.reviews}</Link>
             <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
             {wa && (

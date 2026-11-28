@@ -7,7 +7,7 @@ import { BRAND, FOUNDER } from "./brand";
  * someone named stands behind the service.
  */
 
-export const LAST_UPDATED = "19 September 2026";
+export const LAST_UPDATED = "28 November 2026";
 
 export const PRIVACY = [
   {
@@ -46,9 +46,18 @@ export const PRIVACY = [
     ],
   },
   {
+    h: "Assessments",
+    p: [
+      "The Assessment Center is for people aged 18 or older. It asks for no name, email or phone number. Your answers and your report are stored under a private code that only you hold, with the language you answered in and the date. We do not know who took an assessment.",
+      "Nobody else sees a report. You can choose to show one to the coach handling your own order, by entering your order reference and email on the report page, and you can withdraw that at any time. Results are never shared with employers or recruiters, and never used to select, rank or refuse anyone.",
+      "You can delete your answers and your report at any moment from the report page; the deletion is immediate. Otherwise they are deleted automatically 12 months after you finish, or 30 days after your last answer if you never finish.",
+      "The reports describe interests and personality tendencies for your own use. They are not a clinical or psychological diagnosis.",
+    ],
+  },
+  {
     h: "Cookies",
     p: [
-      "This site sets no advertising cookies and does not follow you to other sites. There is one technical cookie, which keeps your own file page open after you identify yourself. Nothing to accept, nothing to refuse.",
+      "This site sets no advertising cookies and does not follow you to other sites. It uses technical cookies only: one remembers your language, one keeps your own file page open after you identify yourself, and one keeps the assessments you started open on your device. Nothing to accept, nothing to refuse.",
     ],
   },
   {
@@ -161,9 +170,18 @@ export const PRIVACY_FR = [
     ],
   },
   {
+    h: "Évaluations",
+    p: [
+      "Le centre d'évaluation s'adresse aux personnes de 18 ans ou plus. Il ne demande ni nom, ni e-mail, ni numéro de téléphone. Vos réponses et votre rapport sont conservés sous un code privé que vous êtes seul à détenir, avec la langue de passation et la date. Nous ne savons pas qui a passé une évaluation.",
+      "Personne d'autre ne voit un rapport. Vous pouvez choisir d'en montrer un au coach qui suit votre propre commande, en saisissant votre référence de commande et votre e-mail sur la page du rapport, et revenir sur ce choix à tout moment. Les résultats ne sont jamais transmis à des employeurs ou à des recruteurs, et ne servent jamais à sélectionner, classer ou refuser qui que ce soit.",
+      "Vous pouvez supprimer vos réponses et votre rapport à tout moment depuis la page du rapport ; la suppression est immédiate. Sinon, ils sont supprimés automatiquement 12 mois après la fin de l'évaluation, ou 30 jours après votre dernière réponse si vous ne la terminez pas.",
+      "Les rapports décrivent des intérêts et des tendances de personnalité pour votre propre usage. Ce ne sont pas des diagnostics cliniques ou psychologiques.",
+    ],
+  },
+  {
     h: "Cookies",
     p: [
-      "Ce site ne dépose aucun cookie publicitaire et ne vous suit sur aucun autre site. Nous utilisons un seul cookie technique, qui garde ouverte votre page de suivi après que vous vous êtes identifié. Rien à accepter, rien à refuser.",
+      "Ce site ne dépose aucun cookie publicitaire et ne vous suit sur aucun autre site. Il n'utilise que des cookies techniques : l'un retient votre langue, un autre garde ouverte votre page de suivi après que vous vous êtes identifié, et un dernier garde ouvertes sur votre appareil les évaluations que vous avez commencées. Rien à accepter, rien à refuser.",
     ],
   },
 ];

@@ -154,3 +154,40 @@ enum MessageStatus {
   ANSWERED
   ARCHIVED
 }
+
+enum AssessmentStatus {
+  IN_PROGRESS
+  COMPLETED
+}
+
+/// One sitting of one assessment. Deliberately anonymous: no name, email or
+/// phone lives here. The candidate holds `code`; that is the only way in.
+/// A result is tied to a person only if they choose to share it with their
+/// coach, which records their own order reference in `sharedOrderRef`.
+model AssessmentSession {
+  id             String           @id @default(cuid())
+  code           String           @unique
+  /// Instrument id from src/assessments/registry.ts, and the version of its
+  /// items and scoring at the time of the sitting.
+  instrument     String
+  version        String
+  /// Language of administration. Stored because it decides whether the
+  /// sitting was of a validated instrument or of an adaptation.
+  locale         String           @default("en")
+  status         AssessmentStatus @default(IN_PROGRESS)
+  /// Item id to response value, saved as the candidate answers.
+  answers        Json             @default("{}")
+  /// Scored result, written once when the sitting is completed.
+  result         Json?
+  consentVersion String
+  consentAt      DateTime
+  sharedOrderRef String?
+  startedAt      DateTime         @default(now())
+  completedAt    DateTime?
+  updatedAt      DateTime         @updatedAt
+  /// After this moment the row is deleted by the daily job.
+  expiresAt      DateTime
+
+  @@index([sharedOrderRef])
+  @@index([expiresAt])
+}

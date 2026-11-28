@@ -1,0 +1,962 @@
+[
+ {
+  "id": "q1",
+  "domain": "N",
+  "facet": 1,
+  "keyed": "plus",
+  "en": "Worry about things",
+  "fr": "Je m'inquiète à propos de choses"
+ },
+ {
+  "id": "q2",
+  "domain": "E",
+  "facet": 1,
+  "keyed": "plus",
+  "en": "Make friends easily",
+  "fr": "Je me fais des amis facilement"
+ },
+ {
+  "id": "q3",
+  "domain": "O",
+  "facet": 1,
+  "keyed": "plus",
+  "en": "Have a vivid imagination",
+  "fr": "J'ai une imagination débordante"
+ },
+ {
+  "id": "q4",
+  "domain": "A",
+  "facet": 1,
+  "keyed": "plus",
+  "en": "Trust others",
+  "fr": "Je fais confiance aux autres"
+ },
+ {
+  "id": "q5",
+  "domain": "C",
+  "facet": 1,
+  "keyed": "plus",
+  "en": "Complete tasks successfully",
+  "fr": "Je complète les tâches avec succès"
+ },
+ {
+  "id": "q6",
+  "domain": "N",
+  "facet": 2,
+  "keyed": "plus",
+  "en": "Get angry easily",
+  "fr": "Je me mets en colère facilement"
+ },
+ {
+  "id": "q7",
+  "domain": "E",
+  "facet": 2,
+  "keyed": "plus",
+  "en": "Love large parties",
+  "fr": "J'adore les grandes fêtes"
+ },
+ {
+  "id": "q8",
+  "domain": "O",
+  "facet": 2,
+  "keyed": "plus",
+  "en": "Believe in the importance of art",
+  "fr": "Je crois en l'importance de l'art"
+ },
+ {
+  "id": "q9",
+  "domain": "A",
+  "facet": 2,
+  "keyed": "minus",
+  "en": "Use others for my own ends",
+  "fr": "J'utilise les autres pour mes propres fins"
+ },
+ {
+  "id": "q10",
+  "domain": "C",
+  "facet": 2,
+  "keyed": "plus",
+  "en": "Like to tidy up",
+  "fr": "J'aime faire du rangement"
+ },
+ {
+  "id": "q11",
+  "domain": "N",
+  "facet": 3,
+  "keyed": "plus",
+  "en": "Often feel blue",
+  "fr": "Je me sens souvent triste"
+ },
+ {
+  "id": "q12",
+  "domain": "E",
+  "facet": 3,
+  "keyed": "plus",
+  "en": "Take charge",
+  "fr": "J'aime prendre en charge"
+ },
+ {
+  "id": "q13",
+  "domain": "O",
+  "facet": 3,
+  "keyed": "plus",
+  "en": "Experience my emotions intensely",
+  "fr": "Je vis mes émotions intensément"
+ },
+ {
+  "id": "q14",
+  "domain": "A",
+  "facet": 3,
+  "keyed": "plus",
+  "en": "Love to help others",
+  "fr": "J'adore aider les autres"
+ },
+ {
+  "id": "q15",
+  "domain": "C",
+  "facet": 3,
+  "keyed": "plus",
+  "en": "Keep my promises",
+  "fr": "Je tiens mes promesses"
+ },
+ {
+  "id": "q16",
+  "domain": "N",
+  "facet": 4,
+  "keyed": "plus",
+  "en": "Find it difficult to approach others",
+  "fr": "J'éprouve de la difficulté à aborder les autres"
+ },
+ {
+  "id": "q17",
+  "domain": "E",
+  "facet": 4,
+  "keyed": "plus",
+  "en": "Am always busy",
+  "fr": "Je suis toujours occupé"
+ },
+ {
+  "id": "q18",
+  "domain": "O",
+  "facet": 4,
+  "keyed": "plus",
+  "en": "Prefer variety to routine",
+  "fr": "Je préfère la variété à la routine"
+ },
+ {
+  "id": "q19",
+  "domain": "A",
+  "facet": 4,
+  "keyed": "minus",
+  "en": "Love a good fight",
+  "fr": "J'adore une bonne bagarre"
+ },
+ {
+  "id": "q20",
+  "domain": "C",
+  "facet": 4,
+  "keyed": "plus",
+  "en": "Work hard",
+  "fr": "Je travaille dur"
+ },
+ {
+  "id": "q21",
+  "domain": "N",
+  "facet": 5,
+  "keyed": "plus",
+  "en": "Go on binges",
+  "fr": "Je fais des excès"
+ },
+ {
+  "id": "q22",
+  "domain": "E",
+  "facet": 5,
+  "keyed": "plus",
+  "en": "Love excitement",
+  "fr": "J'adore les sensations fortes"
+ },
+ {
+  "id": "q23",
+  "domain": "O",
+  "facet": 5,
+  "keyed": "plus",
+  "en": "Love to read challenging material",
+  "fr": "J'adore lire des documents stimulants"
+ },
+ {
+  "id": "q24",
+  "domain": "A",
+  "facet": 5,
+  "keyed": "minus",
+  "en": "Believe that I am better than others",
+  "fr": "Je crois être meilleur que les autres"
+ },
+ {
+  "id": "q25",
+  "domain": "C",
+  "facet": 5,
+  "keyed": "plus",
+  "en": "Am always prepared",
+  "fr": "Je suis toujours préparé"
+ },
+ {
+  "id": "q26",
+  "domain": "N",
+  "facet": 6,
+  "keyed": "plus",
+  "en": "Panic easily",
+  "fr": "Je panique facilement"
+ },
+ {
+  "id": "q27",
+  "domain": "E",
+  "facet": 6,
+  "keyed": "plus",
+  "en": "Radiate joy",
+  "fr": "Je respire la joie"
+ },
+ {
+  "id": "q28",
+  "domain": "O",
+  "facet": 6,
+  "keyed": "plus",
+  "en": "Tend to vote for liberal political candidates",
+  "fr": "J’ai tendance à promouvoir des valeurs sociales libérales"
+ },
+ {
+  "id": "q29",
+  "domain": "A",
+  "facet": 6,
+  "keyed": "plus",
+  "en": "Sympathize with the homeless",
+  "fr": "Je sympathise avec les sans-abri"
+ },
+ {
+  "id": "q30",
+  "domain": "C",
+  "facet": 6,
+  "keyed": "minus",
+  "en": "Jump into things without thinking",
+  "fr": "Je me lance dans des choses sans réfléchir"
+ },
+ {
+  "id": "q31",
+  "domain": "N",
+  "facet": 1,
+  "keyed": "plus",
+  "en": "Fear for the worst",
+  "fr": "Je crains le pire"
+ },
+ {
+  "id": "q32",
+  "domain": "E",
+  "facet": 1,
+  "keyed": "plus",
+  "en": "Feel comfortable around people",
+  "fr": "Je me sens confortable avec les gens"
+ },
+ {
+  "id": "q33",
+  "domain": "O",
+  "facet": 1,
+  "keyed": "plus",
+  "en": "Enjoy wild flights of fantasy",
+  "fr": "J'aime me perdre dans mes idées"
+ },
+ {
+  "id": "q34",
+  "domain": "A",
+  "facet": 1,
+  "keyed": "plus",
+  "en": "Believe that others have good intentions",
+  "fr": "Je crois que les autres ont de bonnes intentions"
+ },
+ {
+  "id": "q35",
+  "domain": "C",
+  "facet": 1,
+  "keyed": "plus",
+  "en": "Excel in what I do",
+  "fr": "J'excelle dans ce que je fais"
+ },
+ {
+  "id": "q36",
+  "domain": "N",
+  "facet": 2,
+  "keyed": "plus",
+  "en": "Get irritated easily",
+  "fr": "Je suis irritable facilement"
+ },
+ {
+  "id": "q37",
+  "domain": "E",
+  "facet": 2,
+  "keyed": "plus",
+  "en": "Talk to a lot of different people at parties",
+  "fr": "Je parle à beaucoup de personnes dans les fêtes"
+ },
+ {
+  "id": "q38",
+  "domain": "O",
+  "facet": 2,
+  "keyed": "plus",
+  "en": "See beauty in things that others might not notice",
+  "fr": "Je vois une beauté dans les choses que d'autres pourraient ne pas remarquer"
+ },
+ {
+  "id": "q39",
+  "domain": "A",
+  "facet": 2,
+  "keyed": "minus",
+  "en": "Cheat to get ahead",
+  "fr": "Je triche pour avancer"
+ },
+ {
+  "id": "q40",
+  "domain": "C",
+  "facet": 2,
+  "keyed": "minus",
+  "en": "Often forget to put things back in their proper place",
+  "fr": "J'oublie souvent de remettre les choses à leur place"
+ },
+ {
+  "id": "q41",
+  "domain": "N",
+  "facet": 3,
+  "keyed": "plus",
+  "en": "Dislike myself",
+  "fr": "Je n'ai pas beaucoup d'estime pour moi"
+ },
+ {
+  "id": "q42",
+  "domain": "E",
+  "facet": 3,
+  "keyed": "plus",
+  "en": "Try to lead others",
+  "fr": "J'essaie de diriger les autres"
+ },
+ {
+  "id": "q43",
+  "domain": "O",
+  "facet": 3,
+  "keyed": "plus",
+  "en": "Feel others' emotions",
+  "fr": "Je ressens les émotions des autres"
+ },
+ {
+  "id": "q44",
+  "domain": "A",
+  "facet": 3,
+  "keyed": "plus",
+  "en": "Am concerned about others",
+  "fr": "Je me préoccupe des autres"
+ },
+ {
+  "id": "q45",
+  "domain": "C",
+  "facet": 3,
+  "keyed": "plus",
+  "en": "Tell the truth",
+  "fr": "Je dis la vérité"
+ },
+ {
+  "id": "q46",
+  "domain": "N",
+  "facet": 4,
+  "keyed": "plus",
+  "en": "Am afraid to draw attention to myself",
+  "fr": "J'ai peur d'attirer l'attention"
+ },
+ {
+  "id": "q47",
+  "domain": "E",
+  "facet": 4,
+  "keyed": "plus",
+  "en": "Am always on the go",
+  "fr": "Je suis toujours en mouvement"
+ },
+ {
+  "id": "q48",
+  "domain": "O",
+  "facet": 4,
+  "keyed": "minus",
+  "en": "Prefer to stick with things that I know",
+  "fr": "Je préfère m'en tenir aux choses connues"
+ },
+ {
+  "id": "q49",
+  "domain": "A",
+  "facet": 4,
+  "keyed": "minus",
+  "en": "Yell at people",
+  "fr": "Je crie après les gens"
+ },
+ {
+  "id": "q50",
+  "domain": "C",
+  "facet": 4,
+  "keyed": "plus",
+  "en": "Do more than what's expected of me",
+  "fr": "Je fais plus que ce que l'on attend de moi"
+ },
+ {
+  "id": "q51",
+  "domain": "N",
+  "facet": 5,
+  "keyed": "minus",
+  "en": "Rarely overindulge",
+  "fr": "Je fais rarement des excès"
+ },
+ {
+  "id": "q52",
+  "domain": "E",
+  "facet": 5,
+  "keyed": "plus",
+  "en": "Seek adventure",
+  "fr": "Je recherche l'aventure"
+ },
+ {
+  "id": "q53",
+  "domain": "O",
+  "facet": 5,
+  "keyed": "minus",
+  "en": "Avoid philosophical discussions",
+  "fr": "J'évite les discussions philosophiques"
+ },
+ {
+  "id": "q54",
+  "domain": "A",
+  "facet": 5,
+  "keyed": "minus",
+  "en": "Think highly of myself",
+  "fr": "J'ai une très grande estime de moi-même"
+ },
+ {
+  "id": "q55",
+  "domain": "C",
+  "facet": 5,
+  "keyed": "plus",
+  "en": "Carry out my plans",
+  "fr": "Je réalise mes objectifs"
+ },
+ {
+  "id": "q56",
+  "domain": "N",
+  "facet": 6,
+  "keyed": "plus",
+  "en": "Become overwhelmed by events",
+  "fr": "Je me sens dépassé par les événements"
+ },
+ {
+  "id": "q57",
+  "domain": "E",
+  "facet": 6,
+  "keyed": "plus",
+  "en": "Have a lot of fun",
+  "fr": "J'ai beaucoup de plaisir"
+ },
+ {
+  "id": "q58",
+  "domain": "O",
+  "facet": 6,
+  "keyed": "plus",
+  "en": "Believe that there is no absolute right and wrong",
+  "fr": "Je crois qu'il n'y a pas de bon ou de mauvais absolu"
+ },
+ {
+  "id": "q59",
+  "domain": "A",
+  "facet": 6,
+  "keyed": "plus",
+  "en": "Feel sympathy for those who are worse off than myself",
+  "fr": "J'ai de la sympathie pour les gens plus démunis que moi"
+ },
+ {
+  "id": "q60",
+  "domain": "C",
+  "facet": 6,
+  "keyed": "minus",
+  "en": "Make rash decisions",
+  "fr": "Je prends des décisions impulsives"
+ },
+ {
+  "id": "q61",
+  "domain": "N",
+  "facet": 1,
+  "keyed": "plus",
+  "en": "Am afraid of many things",
+  "fr": "J'ai peur de beaucoup de choses"
+ },
+ {
+  "id": "q62",
+  "domain": "E",
+  "facet": 1,
+  "keyed": "minus",
+  "en": "Avoid contacts with others",
+  "fr": "J'évite le contact avec les autres"
+ },
+ {
+  "id": "q63",
+  "domain": "O",
+  "facet": 1,
+  "keyed": "plus",
+  "en": "Love to daydream",
+  "fr": "J'adore rêvasser"
+ },
+ {
+  "id": "q64",
+  "domain": "A",
+  "facet": 1,
+  "keyed": "plus",
+  "en": "Trust what people say",
+  "fr": "J'ai confiance en ce que les gens disent"
+ },
+ {
+  "id": "q65",
+  "domain": "C",
+  "facet": 1,
+  "keyed": "plus",
+  "en": "Handle tasks smoothly",
+  "fr": "Je gère les tâches facilement"
+ },
+ {
+  "id": "q66",
+  "domain": "N",
+  "facet": 2,
+  "keyed": "plus",
+  "en": "Lose my temper",
+  "fr": "Je perds patience"
+ },
+ {
+  "id": "q67",
+  "domain": "E",
+  "facet": 2,
+  "keyed": "minus",
+  "en": "Prefer to be alone",
+  "fr": "Je préfère être seul"
+ },
+ {
+  "id": "q68",
+  "domain": "O",
+  "facet": 2,
+  "keyed": "minus",
+  "en": "Do not like poetry",
+  "fr": "Je n'aime pas la poésie"
+ },
+ {
+  "id": "q69",
+  "domain": "A",
+  "facet": 2,
+  "keyed": "minus",
+  "en": "Take advantage of others",
+  "fr": "Je profite des autres"
+ },
+ {
+  "id": "q70",
+  "domain": "C",
+  "facet": 2,
+  "keyed": "minus",
+  "en": "Leave a mess in my room",
+  "fr": "Je laisse ma chambre en désordre"
+ },
+ {
+  "id": "q71",
+  "domain": "N",
+  "facet": 3,
+  "keyed": "plus",
+  "en": "Am often down in the dumps",
+  "fr": "Il m'arrive souvent de broyer du noir"
+ },
+ {
+  "id": "q72",
+  "domain": "E",
+  "facet": 3,
+  "keyed": "plus",
+  "en": "Take control of things",
+  "fr": "Je prends le contrôle des choses"
+ },
+ {
+  "id": "q73",
+  "domain": "O",
+  "facet": 3,
+  "keyed": "minus",
+  "en": "Rarely notice my emotional reactions",
+  "fr": "Je suis rarement sensible à mes réactions émotives"
+ },
+ {
+  "id": "q74",
+  "domain": "A",
+  "facet": 3,
+  "keyed": "minus",
+  "en": "Am indifferent to the feelings of others",
+  "fr": "Je suis indifférent aux sentiments des autres"
+ },
+ {
+  "id": "q75",
+  "domain": "C",
+  "facet": 3,
+  "keyed": "minus",
+  "en": "Break rules",
+  "fr": "J'enfreins les règles"
+ },
+ {
+  "id": "q76",
+  "domain": "N",
+  "facet": 4,
+  "keyed": "plus",
+  "en": "Only feel comfortable with friends",
+  "fr": "Je me sens seulement à l'aise avec mes amis"
+ },
+ {
+  "id": "q77",
+  "domain": "E",
+  "facet": 4,
+  "keyed": "plus",
+  "en": "Do a lot in my spare time",
+  "fr": "Je fais beaucoup de choses pendant mon temps libre"
+ },
+ {
+  "id": "q78",
+  "domain": "O",
+  "facet": 4,
+  "keyed": "minus",
+  "en": "Dislike changes",
+  "fr": "Je n'aime pas les changements"
+ },
+ {
+  "id": "q79",
+  "domain": "A",
+  "facet": 4,
+  "keyed": "minus",
+  "en": "Insult people",
+  "fr": "J'insulte les gens"
+ },
+ {
+  "id": "q80",
+  "domain": "C",
+  "facet": 4,
+  "keyed": "minus",
+  "en": "Do just enough work to get by",
+  "fr": "Je fais juste assez de travail pour m'en sortir"
+ },
+ {
+  "id": "q81",
+  "domain": "N",
+  "facet": 5,
+  "keyed": "minus",
+  "en": "Easily resist temptations",
+  "fr": "Je résiste facilement à la tentation"
+ },
+ {
+  "id": "q82",
+  "domain": "E",
+  "facet": 5,
+  "keyed": "plus",
+  "en": "Enjoy being reckless",
+  "fr": "J'agis de manière effrénée"
+ },
+ {
+  "id": "q83",
+  "domain": "O",
+  "facet": 5,
+  "keyed": "minus",
+  "en": "Have difficulty understanding abstract ideas",
+  "fr": "J'ai des difficultés à comprendre les idées abstraites"
+ },
+ {
+  "id": "q84",
+  "domain": "A",
+  "facet": 5,
+  "keyed": "minus",
+  "en": "Have a high opinion of myself",
+  "fr": "J'ai une très bonne opinion de moi-même"
+ },
+ {
+  "id": "q85",
+  "domain": "C",
+  "facet": 5,
+  "keyed": "minus",
+  "en": "Waste my time",
+  "fr": "Je perds mon temps"
+ },
+ {
+  "id": "q86",
+  "domain": "N",
+  "facet": 6,
+  "keyed": "plus",
+  "en": "Feel that I'm unable to deal with things",
+  "fr": "Je me sens incapable de gérer les choses"
+ },
+ {
+  "id": "q87",
+  "domain": "E",
+  "facet": 6,
+  "keyed": "plus",
+  "en": "Love life",
+  "fr": "J'adore la vie"
+ },
+ {
+  "id": "q88",
+  "domain": "O",
+  "facet": 6,
+  "keyed": "minus",
+  "en": "Tend to vote for conservative political candidates",
+  "fr": "J’ai tendance à promouvoir des valeurs sociales traditionnelles"
+ },
+ {
+  "id": "q89",
+  "domain": "A",
+  "facet": 6,
+  "keyed": "minus",
+  "en": "Am not interested in other people's problems",
+  "fr": "Je ne suis pas intéressé par les problèmes des autres"
+ },
+ {
+  "id": "q90",
+  "domain": "C",
+  "facet": 6,
+  "keyed": "minus",
+  "en": "Rush into things",
+  "fr": "Je me précipite dans l'action"
+ },
+ {
+  "id": "q91",
+  "domain": "N",
+  "facet": 1,
+  "keyed": "plus",
+  "en": "Get stressed out easily",
+  "fr": "Je deviens stressé facilement"
+ },
+ {
+  "id": "q92",
+  "domain": "E",
+  "facet": 1,
+  "keyed": "minus",
+  "en": "Keep others at a distance",
+  "fr": "Je garde les autres à distance"
+ },
+ {
+  "id": "q93",
+  "domain": "O",
+  "facet": 1,
+  "keyed": "plus",
+  "en": "Like to get lost in thought",
+  "fr": "J'aime me perdre dans mes pensées"
+ },
+ {
+  "id": "q94",
+  "domain": "A",
+  "facet": 1,
+  "keyed": "minus",
+  "en": "Distrust people",
+  "fr": "Je ne fais pas confiance aux autres"
+ },
+ {
+  "id": "q95",
+  "domain": "C",
+  "facet": 1,
+  "keyed": "plus",
+  "en": "Know how to get things done",
+  "fr": "Je sais comment faire avancer les choses"
+ },
+ {
+  "id": "q96",
+  "domain": "N",
+  "facet": 2,
+  "keyed": "minus",
+  "en": "Am not easily annoyed",
+  "fr": "Je ne suis pas facilement agacé"
+ },
+ {
+  "id": "q97",
+  "domain": "E",
+  "facet": 2,
+  "keyed": "minus",
+  "en": "Avoid crowds",
+  "fr": "J'évite les foules"
+ },
+ {
+  "id": "q98",
+  "domain": "O",
+  "facet": 2,
+  "keyed": "minus",
+  "en": "Do not enjoy going to art museums",
+  "fr": "Je n'apprécie pas visiter des musées d'art"
+ },
+ {
+  "id": "q99",
+  "domain": "A",
+  "facet": 2,
+  "keyed": "minus",
+  "en": "Obstruct others' plans",
+  "fr": "J'entrave les plans des autres"
+ },
+ {
+  "id": "q100",
+  "domain": "C",
+  "facet": 2,
+  "keyed": "minus",
+  "en": "Leave my belongings around",
+  "fr": "Je laisse traîner les choses"
+ },
+ {
+  "id": "q101",
+  "domain": "N",
+  "facet": 3,
+  "keyed": "minus",
+  "en": "Feel comfortable with myself",
+  "fr": "Je suis à l'aise avec moi-même"
+ },
+ {
+  "id": "q102",
+  "domain": "E",
+  "facet": 3,
+  "keyed": "minus",
+  "en": "Wait for others to lead the way",
+  "fr": "J'attends que les autres prennent les devants"
+ },
+ {
+  "id": "q103",
+  "domain": "O",
+  "facet": 3,
+  "keyed": "minus",
+  "en": "Don't understand people who get emotional",
+  "fr": "Je ne comprends pas les gens émotifs"
+ },
+ {
+  "id": "q104",
+  "domain": "A",
+  "facet": 3,
+  "keyed": "minus",
+  "en": "Take no time for others",
+  "fr": "Je ne prends pas de temps pour les autres"
+ },
+ {
+  "id": "q105",
+  "domain": "C",
+  "facet": 3,
+  "keyed": "minus",
+  "en": "Break my promises",
+  "fr": "Je ne tiens pas mes promesses"
+ },
+ {
+  "id": "q106",
+  "domain": "N",
+  "facet": 4,
+  "keyed": "minus",
+  "en": "Am not bothered by difficult social situations",
+  "fr": "Je ne suis pas dérangé par les situations sociales difficiles"
+ },
+ {
+  "id": "q107",
+  "domain": "E",
+  "facet": 4,
+  "keyed": "minus",
+  "en": "Like to take it easy",
+  "fr": "J'aime prendre ça mollo"
+ },
+ {
+  "id": "q108",
+  "domain": "O",
+  "facet": 4,
+  "keyed": "minus",
+  "en": "Am attached to conventional ways",
+  "fr": "Je suis attaché aux méthodes conventionnelles"
+ },
+ {
+  "id": "q109",
+  "domain": "A",
+  "facet": 4,
+  "keyed": "minus",
+  "en": "Get back at others",
+  "fr": "Je m'en prends aux autres"
+ },
+ {
+  "id": "q110",
+  "domain": "C",
+  "facet": 4,
+  "keyed": "minus",
+  "en": "Put little time and effort into my work",
+  "fr": "Je mets peu de temps et d'efforts dans mon travail"
+ },
+ {
+  "id": "q111",
+  "domain": "N",
+  "facet": 5,
+  "keyed": "minus",
+  "en": "Am able to control my cravings",
+  "fr": "Je suis capable de contrôler mes envies"
+ },
+ {
+  "id": "q112",
+  "domain": "E",
+  "facet": 5,
+  "keyed": "plus",
+  "en": "Act wild and crazy",
+  "fr": "J'agis de façon téméraire"
+ },
+ {
+  "id": "q113",
+  "domain": "O",
+  "facet": 5,
+  "keyed": "minus",
+  "en": "Am not interested in theoretical discussions",
+  "fr": "Je ne suis pas intéressé par les discussions théoriques"
+ },
+ {
+  "id": "q114",
+  "domain": "A",
+  "facet": 5,
+  "keyed": "minus",
+  "en": "Boast about my virtues",
+  "fr": "Je me vante de mes vertus"
+ },
+ {
+  "id": "q115",
+  "domain": "C",
+  "facet": 5,
+  "keyed": "minus",
+  "en": "Have difficulty starting tasks",
+  "fr": "J'ai de la difficulté à commencer les tâches"
+ },
+ {
+  "id": "q116",
+  "domain": "N",
+  "facet": 6,
+  "keyed": "minus",
+  "en": "Remain calm under pressure",
+  "fr": "Je demeure calme sous pression"
+ },
+ {
+  "id": "q117",
+  "domain": "E",
+  "facet": 6,
+  "keyed": "plus",
+  "en": "Look at the bright side of life",
+  "fr": "Je regarde le bon côté de la vie"
+ },
+ {
+  "id": "q118",
+  "domain": "O",
+  "facet": 6,
+  "keyed": "minus",
+  "en": "Believe that we should be tough on crime",
+  "fr": "Je crois que nous devrions être sévères à propos des crimes"
+ },
+ {
+  "id": "q119",
+  "domain": "A",
+  "facet": 6,
+  "keyed": "minus",
+  "en": "Try not to think about the needy",
+  "fr": "Je tente de ne pas penser aux gens dans le besoin"
+ },
+ {
+  "id": "q120",
+  "domain": "C",
+  "facet": 6,
+  "keyed": "minus",
+  "en": "Act without thinking",
+  "fr": "J'agis sans penser"
+ }
+]

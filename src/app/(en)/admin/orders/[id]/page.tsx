@@ -5,6 +5,7 @@ import { LANGUAGES, packLabel } from "@/lib/brand";
 import AdminShell from "@/components/AdminShell";
 import { requireAdmin, updateOrder, updateBooking } from "@/server/admin";
 import ReportEditor from "./ReportEditor";
+import { instrumentById } from "@/assessments/registry";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +19,17 @@ export default async function AdminOrderDetail({ params }: { params: Promise<{ i
   if (!order) notFound();
 
   const b = order.booking;
+
+  // Assessment reports this candidate chose to share. Only rows carrying this
+  // order's reference are read: everything else in that table is anonymous
+  // and stays invisible here.
+  const shared = await prisma.assessmentSession
+    .findMany({
+      where: { sharedOrderRef: order.ref, status: "COMPLETED" },
+      orderBy: { completedAt: "desc" },
+      select: { id: true, instrument: true, completedAt: true, locale: true },
+    })
+    .catch(() => []);
 
   return (
     <AdminShell email={admin.email} active="orders">
@@ -186,6 +198,33 @@ export default async function AdminOrderDetail({ params }: { params: Promise<{ i
         <div style={{ marginTop: 20 }}>
           <ReportEditor bookingId={b.id} orderId={order.id} report={b.report} />
         </div>
+      )}
+
+      {shared.length > 0 && (
+        <section className="card pad-card" style={{ marginTop: 20 }}>
+          <h2 className="serif" style={{ fontSize: 22, margin: "0 0 6px" }}>
+            Assessments shared by the candidate
+          </h2>
+          <p style={{ fontSize: 14.5, color: "#56544C", margin: "0 0 16px", maxWidth: "70ch" }}>
+            Shared for coaching, at the candidate&apos;s own choice, and withdrawable by them at any time. For
+            development conversations only: never a reason to accept, rank or refuse anyone.
+          </p>
+          <div className="ac-rows">
+            {shared.map((s) => (
+              <div key={s.id} className="ac-row" style={{ border: "1px solid #E4E2DA", borderRadius: 8 }}>
+                <div>
+                  <div className="ac-row-title">{instrumentById(s.instrument)?.title.en ?? s.instrument}</div>
+                  <div className="ac-row-sub">
+                    {s.completedAt?.toISOString().slice(0, 10)} · taken in {s.locale === "fr" ? "French" : "English"}
+                  </div>
+                </div>
+                <Link href={`/admin/assessments/${s.id}`} className="btn btn-ghost">
+                  Open report
+                </Link>
+              </div>
+            ))}
+          </div>
+        </section>
       )}
     </AdminShell>
   );

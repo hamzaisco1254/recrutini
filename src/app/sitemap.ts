@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { PACK_LIST, SITE_URL } from "@/lib/brand";
+import { INSTRUMENTS } from "@/assessments/registry";
 
 /** Both languages, cross-declared with hreflang so Google serves the right one. */
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -9,6 +10,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/book", 0.9, "weekly"],
     ["/sample-report", 0.8, "monthly"],
     ["/reviews", 0.6, "weekly"],
+    ["/assessments", 0.8, "monthly"],
+    ...INSTRUMENTS.map(
+      (i) => [`/assessments/${i.slug}`, 0.6, "monthly"] as [string, number, "monthly"],
+    ),
     ["/legal/privacy", 0.3, "yearly"],
     ["/legal/terms", 0.3, "yearly"],
   ];
