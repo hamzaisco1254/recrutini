@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { makeCode, normalizeCode } from "../code";
 import { PACK_LIST, PACKS, PREP_PACKS } from "@/lib/brand";
 import { canStart, testState } from "@/lib/orientation-access";
+import { isTokenShape, makeSpaceToken, readReport, spaceOpen } from "@/lib/orientation-space";
 import { cleanAnswers, isValidAnswer, itemIds, publicForm, score } from "../engine";
 import { INSTRUMENTS, adminLocale, statusOf } from "../registry";
 import type { Answers, BigFiveResult, ReasoningResult, RiasecResult } from "../types";
@@ -407,5 +408,33 @@ describe("Who may start a test", () => {
     expect(testState(order, "ipip-neo-120")).toBe("wait");
     expect(testState({ ...order, payment: "UNPAID" }, "onet-ip-sf")).toBe("pay");
     expect(testState({ ...order, status: "CANCELLED" }, "onet-ip-sf")).toBe("pay");
+  });
+});
+
+describe("Orientation space link", () => {
+  it("makes unguessable, URL-safe tokens of a fixed shape", () => {
+    const seen = new Set<string>();
+    for (let i = 0; i < 200; i++) {
+      const t = makeSpaceToken();
+      expect(isTokenShape(t)).toBe(true);
+      seen.add(t);
+    }
+    expect(seen.size).toBe(200);
+    expect(isTokenShape("short")).toBe(false);
+    expect(isTokenShape("../../etc/passwd/xxxxxxxxxx")).toBe(false);
+  });
+
+  it("opens only for a paid, live orientation order", () => {
+    expect(spaceOpen({ pack: "ORIENTATION", payment: "PAID", status: "IN_PROGRESS" })).toBe(true);
+    expect(spaceOpen({ pack: "ORIENTATION", payment: "UNPAID", status: "NEW" })).toBe(false);
+    expect(spaceOpen({ pack: "ORIENTATION", payment: "REFUNDED", status: "NEW" })).toBe(false);
+    expect(spaceOpen({ pack: "ORIENTATION", payment: "PAID", status: "CANCELLED" })).toBe(false);
+    expect(spaceOpen({ pack: "FULL", payment: "PAID", status: "NEW" })).toBe(false);
+  });
+
+  it("reads a stored report and ignores anything unexpected", () => {
+    expect(readReport(null)).toEqual({});
+    expect(readReport({ summary: "s", gap: 3, published: "yes", evil: "x" })).toEqual({ summary: "s" });
+    expect(readReport({ directions: "d", published: true })).toEqual({ directions: "d", published: true });
   });
 });

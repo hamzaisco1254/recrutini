@@ -176,6 +176,8 @@ type OrderLike = {
   isStudent: boolean;
   /** Language of the site when the order was placed. */
   locale?: string | null;
+  /** Orientation only: the secret of the client's private space link. */
+  spaceToken?: string | null;
 };
 
 function localeOf(order: OrderLike): Locale {
@@ -285,7 +287,75 @@ export function sendPaymentReceived(order: OrderLike) {
         t: "p",
         v: orientation ? fr ? "Vous recevrez le lien de connexion avant votre séance. Votre psychologue ouvrira vos tests psychotechniques après paiement, et vous les passerez ensemble." : "You'll get the joining link before your session. Your psychologist will open your psychotechnical tests after payment, and you will take them together." : interview ? fr ? "Vous recevrez le lien de connexion avant votre session. Envoyez-nous l'offre d'emploi à l'avance si vous en avez une : les questions sont construites à partir d'elle." : "You'll get the joining link before your session. Send us the job posting beforehand if you have one: the questions are built from it." : fr ? "Votre première version arrive sous quatre jours ouvrés." : "Your first draft lands within four working days.",
       },
-      { t: "cta", v: fr ? "Suivre mon dossier" : "Track my file", href: status(locale) },
+      orientation && order.spaceToken
+        ? { t: "cta", v: fr ? "Ouvrir mon espace orientation" : "Open my orientation space", href: spaceHref(order.spaceToken) }
+        : { t: "cta", v: fr ? "Suivre mon dossier" : "Track my file", href: status(locale) },
+      ...(orientation && order.spaceToken
+        ? [
+            {
+              t: "note" as const,
+              v: fr
+                ? "Ce lien privé ouvre votre espace : vos tests et, à la fin, votre rapport. Gardez-le pour vous."
+                : "This private link opens your space: your tests and, at the end, your report. Keep it to yourself.",
+            },
+          ]
+        : []),
+    ],
+  });
+}
+
+function spaceHref(token: string) {
+  return `${SITE_URL}/o/${token}`;
+}
+
+/** The private link to a paid orientation client's space, on demand from the admin. */
+export function sendSpaceLink(order: OrderLike & { spaceToken: string }) {
+  const locale = localeOf(order);
+  const fr = locale === "fr";
+  const first = firstName(order, locale);
+  return send({
+    to: order.email,
+    locale,
+    subject: fr ? `${order.ref} · votre espace orientation` : `${order.ref} · your orientation space`,
+    preheader: fr ? "Vos tests et votre rapport, au même endroit." : "Your tests and your report, in one place.",
+    blocks: [
+      { t: "h", v: fr ? `Votre espace orientation, ${first}.` : `Your orientation space, ${first}.` },
+      {
+        t: "p",
+        v: fr
+          ? "Ce lien privé ouvre votre espace : votre séance, les tests psychotechniques ouverts par votre psychologue et, à la fin, votre rapport d'orientation."
+          : "This private link opens your space: your session, the psychotechnical tests your psychologist opened for you and, at the end, your orientation report.",
+      },
+      { t: "cta", v: fr ? "Ouvrir mon espace" : "Open my space", href: spaceHref(order.spaceToken) },
+      {
+        t: "note",
+        v: fr
+          ? "Gardez ce lien pour vous : toute personne qui l'a peut ouvrir votre espace."
+          : "Keep this link to yourself: anyone who has it can open your space.",
+      },
+    ],
+  });
+}
+
+/** Sent when the psychologist publishes the final orientation report. */
+export function sendReportReady(order: OrderLike & { spaceToken: string }) {
+  const locale = localeOf(order);
+  const fr = locale === "fr";
+  const first = firstName(order, locale);
+  return send({
+    to: order.email,
+    locale,
+    subject: fr ? `${order.ref} · votre rapport d'orientation` : `${order.ref} · your orientation report`,
+    preheader: fr ? "Votre rapport est prêt." : "Your report is ready.",
+    blocks: [
+      { t: "h", v: fr ? `Votre rapport est prêt, ${first}.` : `Your report is ready, ${first}.` },
+      {
+        t: "p",
+        v: fr
+          ? "Votre psychologue a rédigé votre rapport d'orientation : vos compétences réelles, les compétences requises par le métier visé, l'écart à combler, les directions et formations recommandées, et votre plan de suivi."
+          : "Your psychologist has written your orientation report: your real skills, the skills your target career requires, the gap to close, recommended directions and trainings, and your follow-up plan.",
+      },
+      { t: "cta", v: fr ? "Lire mon rapport" : "Read my report", href: `${spaceHref(order.spaceToken)}` },
     ],
   });
 }

@@ -3,7 +3,8 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { INSTRUMENTS } from "@/assessments/registry";
-import { sendPaymentReceived, sendReviewRequest } from "@/lib/email";
+import { sendPaymentReceived, sendReportReady, sendReviewRequest, sendSpaceLink } from "@/lib/email";
+import { REPORT_FIELDS, ensureSpace, readReport } from "@/lib/orientation-space";
 import { prisma } from "@/lib/db";
 import { checkCredentials, createSession, destroySession, getAdmin } from "@/lib/auth";
 import { setSetting, type Availability } from "@/lib/schedule";
@@ -41,8 +42,16 @@ export async function updateOrder(formData: FormData) {
   if (payment) data.payment = String(payment);
   if (adminNotes !== null) data.adminNotes = String(adminNotes) || null;
 
-  const before = await prisma.order.findUnique({ where: { id }, select: { status: true } });
-  const order = await prisma.order.update({ where: { id }, data });
+  const before = await prisma.order.findUnique({ where: { id }, select: { status: true, payment: true } });
+  let order = await prisma.order.update({ where: { id }, data });
+
+  // An orientation order that just became paid gets its private space link,
+  // and the client is told, with the link in the same email.
+  if (order.pack === "ORIENTATION" && order.payment === "PAID" && before?.payment !== "PAID") {
+    const spaceToken = await ensureSpace(id);
+    order = { ...order, spaceToken };
+    await sendPaymentReceived(order);
+  }
 
   // The growth loop: the ask goes out automatically the moment a file is
   // delivered, because a review that has to be chased by hand never happens.
@@ -69,6 +78,50 @@ export async function setApprovedTests(formData: FormData) {
   revalidatePath("/admin/orders");
 }
 
+/** Create the private space link of a paid orientation order, if it has none. */
+export async function createSpaceLink(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id"));
+  await ensureSpace(id);
+  revalidatePath(`/admin/orders/${id}`);
+}
+
+/** Email the private space link to the client again. */
+export async function emailSpaceLink(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id"));
+  const token = await ensureSpace(id);
+  const order = await prisma.order.findUnique({ where: { id } });
+  if (order && token) await sendSpaceLink({ ...order, spaceToken: token });
+  redirect(`/admin/orders/${id}?sent=link#space`);
+}
+
+/**
+ * Save the final orientation report. Publishing makes it appear in the
+ * client's space; the first publication also emails them.
+ */
+export async function saveOrientationReport(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id"));
+  const order = await prisma.order.findUnique({ where: { id }, select: { orientationReport: true } });
+  const before = readReport(order?.orientationReport);
+  const now = new Date().toISOString();
+  const report: Record<string, unknown> = { updatedAt: now };
+  for (const f of REPORT_FIELDS) report[f] = String(formData.get(f) ?? "").slice(0, 6000);
+  const publish = formData.get("published") === "on";
+  report.published = publish;
+  if (publish) report.publishedAt = before.publishedAt ?? now;
+  const saved = await prisma.order.update({
+    where: { id },
+    data: { orientationReport: report as never },
+  });
+  if (publish && !before.published) {
+    const token = await ensureSpace(id);
+    if (token) await sendReportReady({ ...saved, spaceToken: token });
+  }
+  redirect(`/admin/orders/${id}?saved=report#report`);
+}
+
 export async function markPaid(formData: FormData) {
   await requireAdmin();
   const id = String(formData.get("id"));
@@ -83,8 +136,11 @@ export async function markPaid(formData: FormData) {
       data: { status: "CONFIRMED" },
     });
   }
+  // An orientation order gets its private space link before the email goes,
+  // so the link is in it.
+  const spaceToken = order.pack === "ORIENTATION" ? await ensureSpace(id) : null;
   // The "did my transfer arrive?" question, answered before it is asked.
-  await sendPaymentReceived(order);
+  await sendPaymentReceived({ ...order, spaceToken });
   revalidatePath("/admin/orders");
   revalidatePath(`/admin/orders/${id}`);
 }

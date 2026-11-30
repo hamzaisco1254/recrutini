@@ -72,6 +72,12 @@ model Order {
   /// psychologist has opened for this client. A test can be started once the
   /// order is paid and its id is listed here.
   approvedTests  String[]      @default([])
+  /// Orientation only: the secret in the client's private space link
+  /// (/o/<token>). Created when the order is paid.
+  spaceToken     String?       @unique
+  /// Orientation only: the psychologist's final report, as written in the
+  /// admin (see src/lib/orientation-space.ts for its fields).
+  orientationReport Json?
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
   booking        Booking?

@@ -144,6 +144,13 @@ export default async function StatusFilePage({
               {ac(locale).lock.fileTitle}
             </h2>
             <p style={{ fontSize: 15, lineHeight: 1.6, color: "#56544C", margin: 0 }}>{ac(locale).lock.fileLead}</p>
+            {order.payment === "PAID" && (
+              <div style={{ marginTop: 16 }}>
+                <Link href={localePath(locale, "/orientation/space")} className="btn btn-yellow btn-block-sm">
+                  {locale === "fr" ? "Ouvrir mon espace orientation" : "Open my orientation space"}
+                </Link>
+              </div>
+            )}
             <ul className="ft-list">
               {INSTRUMENTS.map((inst) => {
                 const state = testState(order, inst.id);
