@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { PACK_LIST, SITE_URL } from "@/lib/brand";
+import { PREP_PACKS, SITE_URL } from "@/lib/brand";
 import { INSTRUMENTS } from "@/assessments/registry";
 
 /** Both languages, cross-declared with hreflang so Google serves the right one. */
@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     out.push({ url: en, lastModified: now, changeFrequency, priority, alternates: { languages } });
     out.push({ url: fr, lastModified: now, changeFrequency, priority: priority * 0.95, alternates: { languages } });
   }
-  for (const p of PACK_LIST) {
+  for (const p of PREP_PACKS) {
     out.push({
       url: `${SITE_URL}/book?pack=${p.key}`,
       lastModified: now,

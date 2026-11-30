@@ -95,7 +95,7 @@ export default async function Landing({ locale }: { locale: Locale }) {
         </section>
       </main>
       <SiteFooter locale={locale} />
-      <StickyBookBar locale={locale} />
+      <StickyBookBar locale={locale} price={l.sticky.title} note={l.sticky.note} />
     </div>
   );
 }

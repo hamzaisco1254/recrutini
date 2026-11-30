@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, useTransition } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { LANGUAGES, STUDENT_OFFER, languageLabel, type LanguageKey, type PackKey } from "@/lib/brand";
 import type { DaySlots } from "@/lib/schedule";
@@ -23,8 +24,11 @@ export default function BookingForm({
   const router = useRouter();
   const c = t(locale);
   const b = c.book;
+  const orientationLink =
+    locale === "fr" ? "Vous cherchez plutôt une orientation professionnelle ? Son formulaire →" : "Looking for professional orientation instead? Its own form →";
   // Pack copy in the page's language; keys and prices are shared.
-  const PACK_LIST = [...c.packs.list, c.packs.orientation];
+  // Preparation packs only: orientation has its own form.
+  const PACK_LIST = c.packs.list;
   const PACKS = Object.fromEntries(PACK_LIST.map((p) => [p.key, p])) as Record<PackKey, (typeof PACK_LIST)[number]>;
   const [pack, setPack] = useState<PackKey>(initialPack);
   const [dateIdx, setDateIdx] = useState(0);
@@ -169,6 +173,9 @@ export default function BookingForm({
             );
           })}
         </div>
+        <p className="or-switch">
+          <Link href={localePath(locale, "/orientation/book")}>{orientationLink}</Link>
+        </p>
         <ul
           style={{
             margin: "18px 0 0",

@@ -68,6 +68,10 @@ model Order {
    * Language of the site when the order was placed; every email follows it.
    */
   locale         String        @default("en")
+  /// Orientation only: registry ids of the psychotechnical tests the
+  /// psychologist has opened for this client. A test can be started once the
+  /// order is paid and its id is listed here.
+  approvedTests  String[]      @default([])
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
   booking        Booking?

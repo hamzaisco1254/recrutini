@@ -7,7 +7,7 @@ import { isLocale, localePath, type Locale } from "@/lib/i18n";
 import { normalizeRef } from "@/lib/ref";
 import { clearAttempts, clientKey, noteAttempt, tooManyAttempts } from "@/lib/track";
 import { canOpenAssessment, forgetAssessment, grantAssessment } from "@/lib/assess-access";
-import { orientationAccess } from "@/lib/orientation-access";
+import { canStart, orientationAccess } from "@/lib/orientation-access";
 import { makeCode, normalizeCode } from "@/assessments/code";
 import { cleanAnswers, itemIds, score } from "@/assessments/engine";
 import { adminLocale, instrumentById, instrumentBySlug } from "@/assessments/registry";
@@ -44,10 +44,10 @@ export async function startAssessment(formData: FormData) {
   const meta = instrumentBySlug(slug);
   if (!meta) redirect(localePath(locale, "/assessments"));
 
-  // The assessments belong to the orientation service: no paid orientation
-  // booking held by this browser, no sitting. Checked here, on the server,
-  // whatever the page showed.
-  if (!(await orientationAccess())) {
+  // A test opens only for a paid orientation client for whom the
+  // psychologist has opened it (or for the admin). Checked here, on the
+  // server, whatever the page showed.
+  if (!canStart(await orientationAccess(), meta.id)) {
     redirect(localePath(locale, `/assessments/${meta.slug}?e=locked#start`));
   }
 
@@ -252,7 +252,7 @@ export async function shareWithMyOrientation(formData: FormData) {
   if (!code || !(await canOpenAssessment(code))) redirect(localePath(locale, "/assessments"));
   const back = (q: string) => localePath(locale, `/assessments/report/${code}?${q}#share`);
   const access = await orientationAccess();
-  if (!access?.ref) redirect(back("share=bad"));
+  if (!access?.ref || !access.paid) redirect(back("share=bad"));
   try {
     await prisma.assessmentSession.update({ where: { code }, data: { sharedOrderRef: access.ref } });
   } catch {

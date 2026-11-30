@@ -146,9 +146,10 @@ export const PACKS: Record<
     forWho: "For when you don't know which direction to take.",
     includesInterview: true,
     bullets: [
-      "A one-to-one session with a work psychologist",
-      "The Assessment Center, with your results read together",
-      "Complete follow-up after the session",
+      "One-to-one sessions with a work psychologist",
+      "Psychotechnical tests, taken with your psychologist",
+      "Your real skills compared with the skills your target career requires",
+      "Training proposals and continuous follow-up",
     ],
   },
 };

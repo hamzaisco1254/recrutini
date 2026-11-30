@@ -49,7 +49,8 @@ export default async function AssessmentReportPage({
 
   const c = ac(locale);
   const result = session.result as unknown as AssessmentResult;
-  const mine = (await orientationAccess())?.ref ?? null;
+  const access = await orientationAccess();
+  const mine = access?.paid ? access.ref : null;
   const taken: Locale = isLocale(session.locale) ? session.locale : "en";
   const status = statusOf(meta, taken);
   const title =

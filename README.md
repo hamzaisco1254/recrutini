@@ -33,7 +33,7 @@ Payment is offline: bank transfer, D17 or cash. Nothing is charged online; you m
 
 ## Assessment Center
 
-`/assessments` and `/fr/assessments`: the assessments included in the professional orientation service. Anyone can read about them; only a browser holding a paid Orientation order (or the admin) can start one, checked in `src/lib/orientation-access.ts`.
+`/assessments` and `/fr/assessments`: the assessments included in the professional orientation service. Anyone can see each test's name and scientific sources. A test can be started only by an orientation client whose order is paid and for whom the psychologist has ticked that test on the order's admin page (`Order.approvedTests`), or by the admin; checked in `src/lib/orientation-access.ts`. Orientation is booked with its own form at `/orientation/book`.
 
 | Module | Instrument | Status shown to candidates |
 | --- | --- | --- |

@@ -116,7 +116,6 @@ export function SiteHeader({
                 <b>{m.prepare.title}</b>
                 <span>{m.prepare.who}</span>
               </span>
-              <span className="ms-price">{m.prepare.price}</span>
               <Chevron />
             </ActiveLink>
             <ActiveLink href={orient} className="ms-svc ms-svc-ink">
@@ -125,7 +124,6 @@ export function SiteHeader({
                 <b>{m.orient.title}</b>
                 <span>{m.orient.who}</span>
               </span>
-              <span className="ms-price">{m.orient.price}</span>
               <Chevron />
             </ActiveLink>
 

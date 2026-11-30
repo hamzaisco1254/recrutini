@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { SiteHeader, SiteFooter, LogoMark } from "@/components/SiteChrome";
 import { BRAND, PACKS, type PackKey } from "@/lib/brand";
 import { buildCalendar } from "@/lib/schedule";
@@ -28,6 +29,7 @@ export default async function BookPage({
 }) {
   const c = t(locale);
   const { pack, student } = await searchParams;
+  if (pack?.toUpperCase() === "ORIENTATION") redirect(localePath(locale, "/orientation/book"));
   const initialPack: PackKey =
     pack && pack.toUpperCase() in PACKS ? (pack.toUpperCase() as PackKey) : "FULL";
 

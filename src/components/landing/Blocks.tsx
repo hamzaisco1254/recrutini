@@ -170,7 +170,10 @@ export function ServiceDoors({ locale }: { locale: Locale }) {
           ))}
         </ul>
         <div className="lp-path-foot">
-          <span className="lp-path-price">{l.paths.prepare.from}</span>
+          <span className="lp-outcome">
+            <small>{l.paths.prepare.outcomeK}</small>
+            {l.paths.prepare.outcome}
+          </span>
           <Link href={localePath(locale, "/prepare")} className="btn btn-primary lp-cta">
             {l.paths.prepare.cta}
             <Arrow />
@@ -191,7 +194,10 @@ export function ServiceDoors({ locale }: { locale: Locale }) {
           ))}
         </ul>
         <div className="lp-path-foot">
-          <span className="lp-path-price">{l.paths.orient.price}</span>
+          <span className="lp-outcome">
+            <small>{l.paths.orient.outcomeK}</small>
+            {l.paths.orient.outcome}
+          </span>
           <Link href={localePath(locale, "/orientation")} className="btn btn-yellow lp-cta">
             {l.paths.orient.more}
             <Arrow />

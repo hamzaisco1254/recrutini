@@ -8,7 +8,8 @@ import { localePath, type Locale } from "@/lib/i18n";
 import { ac } from "@/assessments/copy";
 import { adminLocale, instrumentBySlug, statusOf } from "@/assessments/registry";
 import { startAssessment } from "@/server/assessments";
-import { orientationAccess } from "@/lib/orientation-access";
+import { canStart, orientationAccess } from "@/lib/orientation-access";
+import { TestSources } from "@/components/assessments/TestSources";
 import { LockCard } from "@/components/pages/AssessmentCenterPage";
 
 export function assessmentInfoMetadata(locale: Locale, slug: string): Metadata {
@@ -49,7 +50,7 @@ export default async function AssessmentInfoPage({
   if (!meta) notFound();
   const c = ac(locale);
   const status = statusOf(meta, locale);
-  const access = await orientationAccess();
+  const open = canStart(await orientationAccess(), meta.id);
   // True when the items do not exist in the language of this page.
   const otherLanguage = adminLocale(meta, locale) !== locale;
 
@@ -59,6 +60,26 @@ export default async function AssessmentInfoPage({
         ← {c.info.back}
       </Link>
       <h1 className="serif ac-h1">{meta.title[locale]}</h1>
+      {!open ? (
+        <>
+          <p className="ac-card-official" style={{ marginTop: 6 }}>
+            {meta.officialName} · {meta.developer}
+          </p>
+          <section className="ac-section">
+            <TestSources meta={meta} label={c.lock.sources} />
+          </section>
+          <section className="ac-section" id="start">
+            {e === "locked" && (
+              <p className="ac-error" role="alert" style={{ marginBottom: 14 }}>
+                {c.lock.locked}
+              </p>
+            )}
+            <LockCard locale={locale} compact />
+          </section>
+          {meta.attribution && <p className="ac-attrib">{meta.attribution[locale]}</p>}
+        </>
+      ) : (
+        <>
       <p className="ac-lead">{meta.summary[locale]}</p>
 
       <dl className="ac-facts">
@@ -141,14 +162,6 @@ export default async function AssessmentInfoPage({
       )}
 
       <section className="ac-section" id="start">
-        {e === "locked" && (
-          <p className="ac-error" role="alert" style={{ marginBottom: 14 }}>
-            {c.lock.locked}
-          </p>
-        )}
-        {!access ? (
-          <LockCard locale={locale} compact />
-        ) : (
         <form action={startAssessment} className="card pad-card" style={{ display: "grid", gap: 18 }}>
           <input type="hidden" name="locale" value={locale} />
           <input type="hidden" name="slug" value={meta.slug} />
@@ -178,10 +191,11 @@ export default async function AssessmentInfoPage({
             {c.info.age}
           </p>
         </form>
-        )}
       </section>
 
       {meta.attribution && <p className="ac-attrib">{meta.attribution[locale]}</p>}
+        </>
+      )}
     </AssessShell>
   );
 }

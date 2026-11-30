@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
+import { INSTRUMENTS } from "@/assessments/registry";
 import { sendPaymentReceived, sendReviewRequest } from "@/lib/email";
 import { prisma } from "@/lib/db";
 import { checkCredentials, createSession, destroySession, getAdmin } from "@/lib/auth";
@@ -51,6 +52,21 @@ export async function updateOrder(formData: FormData) {
 
   revalidatePath("/admin/orders");
   revalidatePath(`/admin/orders/${id}`);
+}
+
+/**
+ * Orientation: open (or close) psychotechnical tests for one client. A test
+ * can be started once the order is paid and its id is in this list. Ids are
+ * checked against the registry, so nothing unknown is ever stored.
+ */
+export async function setApprovedTests(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id"));
+  const known = new Set(INSTRUMENTS.map((i) => i.id as string));
+  const tests = Array.from(new Set(formData.getAll("tests").map(String))).filter((t) => known.has(t));
+  await prisma.order.update({ where: { id }, data: { approvedTests: tests } });
+  revalidatePath(`/admin/orders/${id}`);
+  revalidatePath("/admin/orders");
 }
 
 export async function markPaid(formData: FormData) {

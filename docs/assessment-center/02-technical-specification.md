@@ -101,10 +101,12 @@ Design choices:
 
 ### Access control
 
-Starting a sitting requires a paid Orientation order: the browser must hold the
-order-file pass (`recrutini_track`, obtained with the order reference and its email)
-for an order whose pack is `ORIENTATION`, payment `PAID` and status not `CANCELLED`
-(`src/lib/orientation-access.ts`). The admin may also start one. The order is checked
+Starting a sitting requires a paid Orientation order on which the psychologist has
+opened that test: the browser must hold the order-file pass (`recrutini_track`,
+obtained with the order reference and its email) for an order whose pack is
+`ORIENTATION`, payment `PAID`, status not `CANCELLED`, and whose `approvedTests`
+lists the test (`src/lib/orientation-access.ts`). Until then the client sees each
+test's name and scientific sources only. The admin may also start one. The order is checked
 at start and is not written on the sitting.
 
 | Actor | Can do |

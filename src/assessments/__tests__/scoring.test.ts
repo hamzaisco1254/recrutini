@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { makeCode, normalizeCode } from "../code";
 import { PACK_LIST, PACKS, PREP_PACKS } from "@/lib/brand";
+import { canStart, testState } from "@/lib/orientation-access";
 import { cleanAnswers, isValidAnswer, itemIds, publicForm, score } from "../engine";
 import { INSTRUMENTS, adminLocale, statusOf } from "../registry";
 import type { Answers, BigFiveResult, ReasoningResult, RiasecResult } from "../types";
@@ -383,5 +384,28 @@ describe("Packs", () => {
   it("keeps the free student offer to the preparation packs", () => {
     for (const p of PREP_PACKS) expect(p.studentFree).toBe(true);
     expect(PACKS.ORIENTATION.studentFree).toBe(false);
+  });
+});
+
+describe("Who may start a test", () => {
+  const client = { ref: "RC-AAA-111", paid: true, approved: ["onet-ip-sf"], admin: false };
+
+  it("opens only the tests the psychologist opened, for a paid client", () => {
+    expect(canStart(client, "onet-ip-sf")).toBe(true);
+    expect(canStart(client, "ipip-neo-120")).toBe(false);
+    expect(canStart({ ...client, paid: false }, "onet-ip-sf")).toBe(false);
+    expect(canStart(null, "onet-ip-sf")).toBe(false);
+  });
+
+  it("lets the admin try any test", () => {
+    expect(canStart({ ref: null, paid: false, approved: [], admin: true }, "reasoning-practice")).toBe(true);
+  });
+
+  it("tells the client where each test stands", () => {
+    const order = { payment: "PAID", status: "NEW", approvedTests: ["onet-ip-sf"] };
+    expect(testState(order, "onet-ip-sf")).toBe("open");
+    expect(testState(order, "ipip-neo-120")).toBe("wait");
+    expect(testState({ ...order, payment: "UNPAID" }, "onet-ip-sf")).toBe("pay");
+    expect(testState({ ...order, status: "CANCELLED" }, "onet-ip-sf")).toBe("pay");
   });
 });

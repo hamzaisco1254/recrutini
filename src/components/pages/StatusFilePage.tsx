@@ -10,7 +10,9 @@ import BankDetails from "@/components/BankDetails";
 import { hasTrackAccess } from "@/lib/track";
 import { getAdmin } from "@/lib/auth";
 import { localePath, packTitle, t, type Locale } from "@/lib/i18n";
-import { orderOpensAssessments } from "@/lib/orientation-access";
+import { testState } from "@/lib/orientation-access";
+import { INSTRUMENTS } from "@/assessments/registry";
+import { TestSources } from "@/components/assessments/TestSources";
 import { ac } from "@/assessments/copy";
 
 export default async function StatusFilePage({
@@ -137,20 +139,35 @@ export default async function StatusFilePage({
         </div>
 
         {order.pack === "ORIENTATION" && order.status !== "CANCELLED" && (
-          <section className="card pad-card" style={{ marginTop: 20, borderLeft: "4px solid #FFD22F" }}>
-            <h2 className="serif" style={{ fontSize: 21, margin: "0 0 10px" }}>
+          <section className="card pad-card" style={{ marginTop: 20 }}>
+            <h2 className="serif" style={{ fontSize: 21, margin: "0 0 8px" }}>
               {ac(locale).lock.fileTitle}
             </h2>
-            <p style={{ fontSize: 15, lineHeight: 1.62, color: "#3D3B34", margin: 0 }}>
-              {orderOpensAssessments(order) ? ac(locale).lock.fileOpen : ac(locale).lock.filePending}
-            </p>
-            {orderOpensAssessments(order) && (
-              <div style={{ marginTop: 16 }}>
-                <Link href={localePath(locale, "/assessments")} className="btn btn-primary btn-block-sm">
-                  {ac(locale).lock.fileCta}
-                </Link>
-              </div>
-            )}
+            <p style={{ fontSize: 15, lineHeight: 1.6, color: "#56544C", margin: 0 }}>{ac(locale).lock.fileLead}</p>
+            <ul className="ft-list">
+              {INSTRUMENTS.map((inst) => {
+                const state = testState(order, inst.id);
+                const l = ac(locale).lock;
+                return (
+                  <li key={inst.id} className="ft-item" data-state={state}>
+                    <div className="ft-head">
+                      <div>
+                        <b>{inst.title[locale]}</b>
+                        <span>{inst.officialName}</span>
+                      </div>
+                      {state === "open" ? (
+                        <Link href={`${localePath(locale, `/assessments/${inst.slug}`)}#start`} className="btn btn-primary">
+                          {l.start}
+                        </Link>
+                      ) : (
+                        <span className="ft-state">{state === "pay" ? l.statePay : l.stateWait}</span>
+                      )}
+                    </div>
+                    <TestSources meta={inst} label={l.sources} />
+                  </li>
+                );
+              })}
+            </ul>
           </section>
         )}
 

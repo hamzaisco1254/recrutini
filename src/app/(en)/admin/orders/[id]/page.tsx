@@ -3,9 +3,9 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { LANGUAGES, packLabel } from "@/lib/brand";
 import AdminShell from "@/components/AdminShell";
-import { requireAdmin, updateOrder, updateBooking } from "@/server/admin";
+import { requireAdmin, setApprovedTests, updateOrder, updateBooking } from "@/server/admin";
 import ReportEditor from "./ReportEditor";
-import { instrumentById } from "@/assessments/registry";
+import { INSTRUMENTS, instrumentById } from "@/assessments/registry";
 
 export const dynamic = "force-dynamic";
 
@@ -193,6 +193,37 @@ export default async function AdminOrderDetail({ params }: { params: Promise<{ i
           </section>
         )}
       </div>
+
+      {order.pack === "ORIENTATION" && (
+        <section className="card pad-card" style={{ marginTop: 20 }}>
+          <h2 className="serif" style={{ fontSize: 22, margin: "0 0 6px" }}>
+            Psychotechnical tests
+          </h2>
+          <p style={{ fontSize: 14.5, color: "#56544C", margin: "0 0 16px", maxWidth: "70ch" }}>
+            Tick the tests this client may take. A ticked test opens on their file page once the order is
+            marked <b>PAID</b>; until then they see only its name and sources.
+            {order.payment !== "PAID" && (
+              <span style={{ display: "block", marginTop: 8, color: "#8A6A00", fontWeight: 600 }}>
+                Payment is not confirmed yet: ticked tests stay closed until it is.
+              </span>
+            )}
+          </p>
+          <form action={setApprovedTests} style={{ display: "grid", gap: 10 }}>
+            <input type="hidden" name="id" value={order.id} />
+            {INSTRUMENTS.map((inst) => (
+              <label key={inst.id} className="ac-check" style={{ alignItems: "center" }}>
+                <input type="checkbox" name="tests" value={inst.id} defaultChecked={order.approvedTests.includes(inst.id)} />
+                <span>
+                  <b>{inst.title.en}</b> · {inst.officialName}
+                </span>
+              </label>
+            ))}
+            <div style={{ marginTop: 6 }}>
+              <button className="btn btn-primary btn-block-sm">Save tests</button>
+            </div>
+          </form>
+        </section>
+      )}
 
       {b && (
         <div style={{ marginTop: 20 }}>

@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { BookButton, StickyBookBar } from "@/components/BookCta";
-import { StatusBadge } from "@/components/assessments/AssessShell";
 import { Arrow } from "@/components/landing/HeroStage";
 import { FaqList, FounderBlock, Head, ServiceHero, SwitchCard } from "@/components/landing/Blocks";
 import { CountUp, Reveal } from "@/components/landing/Motion";
-import { ac } from "@/assessments/copy";
-import { INSTRUMENTS, statusOf } from "@/assessments/registry";
+import { INSTRUMENTS } from "@/assessments/registry";
+import { TestSources } from "@/components/assessments/TestSources";
 import { faqJsonLd } from "@/lib/seo";
 import { localePath, t, type Locale } from "@/lib/i18n";
 import { services } from "@/lib/services";
@@ -33,7 +31,6 @@ export function orientationMetadata(locale: Locale): Metadata {
 export default function OrientationPage({ locale }: { locale: Locale }) {
   const c = t(locale);
   const s = services(locale).orient;
-  const a = ac(locale);
   const pack = c.packs.orientation;
 
   return (
@@ -78,7 +75,7 @@ export default function OrientationPage({ locale }: { locale: Locale }) {
 
         <section className="wrap lp-sec" id="how">
           <Head k={s.stepsK} title={s.stepsTitle} />
-          <ol className="sv-steps">
+          <ol className="sv-steps sv-steps-4">
             {s.steps.map((step, i) => (
               <Reveal as="li" key={step.n} delay={i * 80}>
                 <span className="sv-step-n">{step.n}</span>
@@ -93,25 +90,14 @@ export default function OrientationPage({ locale }: { locale: Locale }) {
           <div className="wrap">
             <Head k={s.toolsK} title={s.toolsTitle} sub={s.toolsSub} />
             <div className="sv-tools">
-              {INSTRUMENTS.map((inst, i) => {
-                const status = statusOf(inst, locale);
-                return (
-                  <Reveal as="article" key={inst.id} className="sv-tool" delay={i * 70}>
-                    <div className="sv-tool-top">
-                      <StatusBadge status={status} label={a.status[status]} />
-                      <span className="sv-tool-time">
-                        {inst.itemCount} {a.center.items} · {inst.minutes} {a.center.minutes}
-                      </span>
-                    </div>
-                    <h3>{inst.title[locale]}</h3>
-                    <p>{inst.summary[locale]}</p>
-                    <Link href={localePath(locale, `/assessments/${inst.slug}`)} className="lp-textlink">
-                      {s.toolsMore}
-                      <Arrow />
-                    </Link>
-                  </Reveal>
-                );
-              })}
+              {INSTRUMENTS.map((inst, i) => (
+                <Reveal as="article" key={inst.id} className="sv-tool" delay={i * 70}>
+                  <span className="sv-tool-lock">{s.toolsLocked}</span>
+                  <h3>{inst.title[locale]}</h3>
+                  <p className="sv-tool-official">{inst.officialName}</p>
+                  <TestSources meta={inst} label={s.toolsSources} />
+                </Reveal>
+              ))}
             </div>
             <p className="lp-honest">{s.honest}</p>
           </div>

@@ -29,7 +29,9 @@ export function BookButton({
   locale?: Locale;
 }) {
   const book = localePath(locale, "/book");
-  const href = pack ? `${book}?pack=${pack}` : book;
+  // Orientation has its own form.
+  const href =
+    pack === "ORIENTATION" ? localePath(locale, "/orientation/book") : pack ? `${book}?pack=${pack}` : book;
   return (
     <Link
       href={href}
@@ -97,7 +99,13 @@ export function StickyBookBar({
           </a>
         )}
         <Link
-          href={pack ? `${localePath(locale, "/book")}?pack=${pack}` : localePath(locale, "/book")}
+          href={
+            pack === "ORIENTATION"
+              ? localePath(locale, "/orientation/book")
+              : pack
+                ? `${localePath(locale, "/book")}?pack=${pack}`
+                : localePath(locale, "/book")
+          }
           className="btn btn-yellow sticky-book-btn"
           onClick={() => track("book_click", { where: "sticky_bar", pack: pack ?? "none" })}
         >

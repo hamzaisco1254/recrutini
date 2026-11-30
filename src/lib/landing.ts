@@ -25,11 +25,13 @@ export type LandingCopy = {
     fig: string;
   };
   counters: Counter[];
+  /** The phone bar on the home page: what Recrutini is, not a price. */
+  sticky: { title: string; note: string };
   paths: {
     kicker: string;
     title: string;
-    prepare: { k: string; title: string; who: string; body: string; chips: string[]; from: string; cta: string };
-    orient: { k: string; title: string; who: string; body: string; chips: string[]; price: string; cta: string; more: string };
+    prepare: { k: string; title: string; who: string; body: string; chips: string[]; outcomeK: string; outcome: string; cta: string };
+    orient: { k: string; title: string; who: string; body: string; chips: string[]; outcomeK: string; outcome: string; cta: string; more: string };
   };
   prepare: { k: string; title: string; sub: string; sample: string };
   orient: {
@@ -52,11 +54,11 @@ export type LandingCopy = {
 
 const en: LandingCopy = {
   hero: {
-    metaLeft: "Recrutini · HR services",
+    metaLeft: "Recrutini · Recruitment & career orientation",
     metaRight: "Tunis · EN / FR / AR",
     lineOrient: "Know your direction.",
     linePrepare: "Land the job",
-    sub: "Career orientation with a work psychologist. CV and interview preparation with a recruiter.",
+    sub: "One partner for your career: a recruiter to get you hired, a work psychologist to help you choose where to go.",
     ctaPrepare: "Prepare my application",
     ctaOrient: "Find my direction",
     figures: { path: "The way up", compass: "Your direction", page: "Your file" },
@@ -68,6 +70,7 @@ const en: LandingCopy = {
     { to: 5, label: "markets", sub: "Tunisia · MENA · Germany · Spain · France" },
     { to: 48, suffix: "h", label: "to your report", sub: "written, after every mock interview" },
   ],
+  sticky: { title: "Recruitment & orientation", note: "A person replies the same day" },
   paths: {
     kicker: "Two services",
     title: "Where are you today?",
@@ -77,23 +80,25 @@ const en: LandingCopy = {
       who: "With a recruiter",
       body: "You know the job you want. We get your CV read and your interview ready.",
       chips: ["CV & LinkedIn", "Mock interview", "Full pack"],
-      from: "From 20 dt",
-      cta: "See the packs",
+      outcomeK: "You leave with",
+      outcome: "An application recruiters read, and answers that land",
+      cta: "Explore preparation",
     },
     orient: {
       k: "02 · Orient",
       title: "Professional orientation",
       who: "With a work psychologist",
       body: "You are not sure which way to go. We find it with you, and stay until you move.",
-      chips: ["One-to-one session", "Assessment Center", "Complete follow-up"],
-      price: "100 dt",
+      chips: ["Skills study", "Psychotechnical tests", "Trainings & follow-up"],
+      outcomeK: "You leave with",
+      outcome: "A clear direction, a training plan and someone beside you",
       cta: "Book orientation",
-      more: "Discover orientation",
+      more: "Explore orientation",
     },
   },
   prepare: {
     k: "01 · Prepare",
-    title: "Three packs. Pick today's problem.",
+    title: "Choose the support that fits your next step.",
     sub: "Sessions in English, French or Arabic.",
     sample: "See a sample report",
   },
@@ -121,11 +126,11 @@ const en: LandingCopy = {
 
 const fr: LandingCopy = {
   hero: {
-    metaLeft: "Recrutini · Services RH",
+    metaLeft: "Recrutini · Recrutement & orientation",
     metaRight: "Tunis · EN / FR / AR",
     lineOrient: "Trouvez votre voie.",
     linePrepare: "Décrochez le poste",
-    sub: "L'orientation professionnelle avec un psychologue du travail. La préparation du CV et de l'entretien avec un recruteur.",
+    sub: "Un seul partenaire pour votre carrière : un recruteur pour décrocher le poste, un psychologue du travail pour choisir votre voie.",
     ctaPrepare: "Préparer ma candidature",
     ctaOrient: "Trouver ma voie",
     figures: { path: "La progression", compass: "Votre direction", page: "Votre dossier" },
@@ -137,6 +142,7 @@ const fr: LandingCopy = {
     { to: 5, label: "marchés", sub: "Tunisie · MENA · Allemagne · Espagne · France" },
     { to: 48, suffix: "h", label: "pour votre rapport", sub: "écrit, après chaque entretien blanc" },
   ],
+  sticky: { title: "Recrutement & orientation", note: "Une personne vous répond le jour même" },
   paths: {
     kicker: "Deux services",
     title: "Où en êtes-vous aujourd'hui ?",
@@ -146,23 +152,25 @@ const fr: LandingCopy = {
       who: "Avec un recruteur",
       body: "Vous savez quel poste vous visez. Nous faisons lire votre CV et préparons votre entretien.",
       chips: ["CV & LinkedIn", "Entretien blanc", "Pack complet"],
-      from: "À partir de 20 dt",
-      cta: "Voir les formules",
+      outcomeK: "Vous repartez avec",
+      outcome: "Une candidature que les recruteurs lisent, et des réponses qui portent",
+      cta: "Découvrir la préparation",
     },
     orient: {
       k: "02 · Orienter",
       title: "Orientation professionnelle",
       who: "Avec un psychologue du travail",
       body: "Vous hésitez sur la direction à prendre. Nous la trouvons avec vous, et restons jusqu'à ce que vous avanciez.",
-      chips: ["Séance individuelle", "Centre d'évaluation", "Suivi complet"],
-      price: "100 dt",
+      chips: ["Étude des compétences", "Tests psychotechniques", "Formations & suivi"],
+      outcomeK: "Vous repartez avec",
+      outcome: "Une direction claire, un plan de formation et quelqu'un à vos côtés",
       cta: "Réserver l'orientation",
       more: "Découvrir l'orientation",
     },
   },
   prepare: {
     k: "01 · Préparer",
-    title: "Trois formules. Choisissez le problème du jour.",
+    title: "Choisissez l'accompagnement adapté à votre prochaine étape.",
     sub: "Séances en français, en anglais ou en arabe.",
     sample: "Voir un exemple de rapport",
   },

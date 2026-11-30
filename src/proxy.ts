@@ -23,7 +23,7 @@ const COOKIE = "recrutini_lang";
 const YEAR = 60 * 60 * 24 * 365;
 
 // Paths that exist in both languages. Anything else is left alone.
-const LOCALIZED = /^\/(book|prepare|orientation|reviews|sample-report|status(\/.*)?|assessments(\/.*)?|legal\/(privacy|terms))?\/?$/;
+const LOCALIZED = /^\/(book|prepare|orientation(\/book)?|reviews|sample-report|status(\/.*)?|assessments(\/.*)?|legal\/(privacy|terms))?\/?$/;
 
 function isFrPath(pathname: string) {
   return pathname === "/fr" || pathname.startsWith("/fr/");

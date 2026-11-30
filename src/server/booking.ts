@@ -31,7 +31,40 @@ const schemaFor = (locale: Locale) => z.object({
   locale: z.enum(["en", "fr"]).optional(),
   isStudent: z.boolean().optional(),
   studentCardUrl: z.string().trim().max(600).optional().or(z.literal("")),
+  /** Orientation only: where the person stands and where they want to go. */
+  intake: z
+    .object({
+      situation: z.enum(["STUDENT", "GRADUATE", "EMPLOYED", "SEEKING", "OTHER"]),
+      studies: z.string().trim().max(600).optional().or(z.literal("")),
+      experience: z.string().trim().max(600).optional().or(z.literal("")),
+      target: z.string().trim().max(600).optional().or(z.literal("")),
+      goal: z.string().trim().min(2).max(600),
+      constraints: z.string().trim().max(600).optional().or(z.literal("")),
+    })
+    .optional(),
 });
+
+const SITUATION_LABEL: Record<string, string> = {
+  STUDENT: "Student",
+  GRADUATE: "Recent graduate",
+  EMPLOYED: "Employed, thinking of a change",
+  SEEKING: "Looking for work",
+  OTHER: "Other",
+};
+
+/** The orientation answers, as one block the psychologist reads in the admin. */
+function intakeNotes(i: NonNullable<z.infer<ReturnType<typeof schemaFor>>["intake"]>) {
+  return [
+    `Situation: ${SITUATION_LABEL[i.situation] ?? i.situation}`,
+    i.studies && `Studies: ${i.studies}`,
+    i.experience && `Experience: ${i.experience}`,
+    i.target && `Careers considered: ${i.target}`,
+    `Goal: ${i.goal}`,
+    i.constraints && `Constraints: ${i.constraints}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
 
 /** Only accept a card that actually came from our own blob store. */
 function isOwnUpload(url: string) {
@@ -64,6 +97,12 @@ export async function submitBooking(raw: unknown): Promise<BookingResult> {
     return { ok: false, error: err.card };
   }
 
+  // Orientation is booked through its own form, which always sends its answers.
+  if (data.pack === "ORIENTATION" && !data.intake) {
+    return { ok: false, error: t(locale).common.checkForm };
+  }
+  const orientationNotes = data.pack === "ORIENTATION" && data.intake ? intakeNotes(data.intake) : null;
+
   if (pack.includesInterview) {
     if (!data.date || !data.time) {
       return { ok: false, error: err.slot };
@@ -91,11 +130,11 @@ export async function submitBooking(raw: unknown): Promise<BookingResult> {
         payment: isStudent ? "PAID" : "UNPAID",
         isStudent,
         studentCardUrl: isStudent ? data.studentCardUrl || null : null,
-        targetRole: data.targetRole || null,
+        targetRole: (orientationNotes ? data.intake?.target?.slice(0, 160) : data.targetRole) || null,
         cvLink: data.cvLink || null,
         linkedinUrl: data.linkedinUrl || null,
         jobPostingUrl: data.jobPostingUrl || null,
-        notes: data.notes || null,
+        notes: orientationNotes ?? (data.notes || null),
         booking: pack.includesInterview
           ? {
               create: {
