@@ -3,6 +3,7 @@ import { REPORT_FIELDS, readReport, spaceOpen, spaceUrl } from "@/lib/orientatio
 import { space } from "@/lib/space";
 import { createSpaceLink, emailSpaceLink, saveOrientationReport, setApprovedTests } from "@/server/admin";
 import CopyField from "./CopyField";
+import { emailEnabled } from "@/lib/email";
 
 type Order = {
   id: string;
@@ -53,10 +54,18 @@ export default function OrientationAdmin({ order, sent, saved }: { order: Order;
               emailed to them when the order was marked paid; copy it for WhatsApp, or email it again. It works
               only while the order is paid.
             </p>
+            {!emailEnabled && (
+              <p className="adm-warn">
+                Email is not set up on this site, so nothing was emailed: copy the link and send it yourself
+                (WhatsApp, SMS). Set GMAIL_USER and GMAIL_APP_PASSWORD in Vercel to send emails automatically.
+              </p>
+            )}
             <CopyField value={spaceUrl(order.spaceToken)} />
             <form action={emailSpaceLink} style={{ marginTop: 12, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
               <input type="hidden" name="id" value={order.id} />
-              <button className="btn btn-ghost btn-block-sm">Email the link to the client</button>
+              <button className="btn btn-ghost btn-block-sm" disabled={!emailEnabled}>
+                Email the link to the client
+              </button>
               {sent && <span className="adm-ok">Sent.</span>}
             </form>
           </>
