@@ -150,7 +150,7 @@ const en: Copy = {
   meta: {
     title: "Career orientation, CV and interview preparation | Recrutini",
     description:
-      "Career orientation with a work psychologist. CV, LinkedIn and mock interview preparation with a recruiter who has run 800+ interviews across the MENA region, Germany, Spain and France. From 20 dt.",
+      "Career orientation with a work psychologist. CV, LinkedIn and mock interview preparation with a recruiter who has run 800+ interviews across the MENA region, Germany, Spain and France.",
   },
   nav: {
     packs: "Packs", process: "How it works", interview: "Mock interview", why: "Why a human",
@@ -355,7 +355,7 @@ const en: Copy = {
   },
   footer: {
     h2: "The right opportunity deserves the right preparation.",
-    sub: "Pick a pack, fill the form, and hear from a recruiter the same day. From 20 dt, and free if you are a student hunting a PFE.",
+    sub: "Recruitment preparation with a recruiter, career orientation with a work psychologist. A person replies the same day.",
     cta1: "Choose a pack", cta2: "Book a mock interview",
     tagline: "Tunis, Tunisia · HR services for candidates",
     privacy: "Privacy", terms: "Terms & refunds", track: "Track my order", reviews: "Reviews", admin: "Admin",
@@ -479,7 +479,7 @@ const fr: Copy = {
   meta: {
     title: "Orientation professionnelle, préparation CV et entretien | Recrutini",
     description:
-      "L'orientation professionnelle avec un psychologue du travail. La préparation du CV, de LinkedIn et de l'entretien avec un recruteur qui a mené plus de 800 entretiens au Maghreb, en Allemagne, en Espagne et en France. À partir de 20 dt.",
+      "L'orientation professionnelle avec un psychologue du travail. La préparation du CV, de LinkedIn et de l'entretien avec un recruteur qui a mené plus de 800 entretiens au Maghreb, en Allemagne, en Espagne et en France.",
   },
   nav: {
     packs: "Formules", process: "Comment ça marche", interview: "Entretien blanc", why: "Pourquoi un humain",
@@ -691,7 +691,7 @@ const fr: Copy = {
   },
   footer: {
     h2: "La bonne opportunité mérite la bonne préparation.",
-    sub: "Choisissez une formule, remplissez le formulaire, et un recruteur vous répond le jour même. À partir de 20 dt, et gratuit si vous cherchez un PFE.",
+    sub: "La préparation au recrutement avec un recruteur, l'orientation avec un psychologue du travail. Une personne vous répond le jour même.",
     cta1: "Choisir une formule", cta2: "Réserver un entretien blanc",
     tagline: "Tunis, Tunisie · Services RH pour candidats",
     privacy: "Confidentialité", terms: "CGV & remboursements", track: "Suivre ma commande", reviews: "Avis", admin: "Admin",
